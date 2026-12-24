@@ -3273,6 +3273,25 @@ function haptic(ms){
   if(!hapticOn()) return; ms = ms || 25;
   try{ if(bridge && bridge.vibrate) bridge.vibrate(Array.isArray(ms) ? ms.join(',') : String(ms)); else if(navigator.vibrate) navigator.vibrate(ms); }catch(e){}
 }
+// Nouveautés : montrées une fois, à la première ouverture après une mise à jour (Android et app web). Ajouter une ligne à chaque version.
+const NEWS = [
+  ['6.23', 'Après une mise à jour, l’app montre maintenant ses nouveautés à la première ouverture. Vous les retrouvez aussi dans Réglages.'],
+  ['6.22', 'Nouveau jeu : la Dame de pique (cœurs), chacun pour soi ou en équipes. Le bandeau du brasseur indique le sens de la passe, et l’app reconnaît le grand chelem toute seule. Merci à Cathie pour l’idée !']
+];
+function newsShow(items){
+  openModal(`<div class="mhead"><h2>Quoi de neuf ?</h2><button class="icon-btn" data-a="close" aria-label="Fermer">✕</button></div>
+    <div class="mbody">${items.map(([v, t]) => `<div class="card" style="padding:12px 14px;margin-bottom:10px"><div class="hint" style="margin:0 0 4px;font-weight:700">Version ${esc(v)}</div><p style="margin:0">${esc(t)}</p></div>`).join('')}</div>
+    <div class="mfoot"><button class="btn primary" data-a="close">Compris</button></div>`);
+}
+function newsCheck(){
+  const cur = appVersion(); if(!cur || S.live || /#(suivre|relier)=/.test(location.hash)) return;
+  let seen = null; try{ seen = localStorage.getItem('pointage.seenVer'); }catch(e){ return; }
+  const mark = () => { try{ localStorage.setItem('pointage.seenVer', cur); }catch(e){} };
+  if(!seen){ if(!(db.games.length || db.players.length)) return mark(); seen = '6.21'; }   // déjà installée avant cette fonction
+  if(!newer(cur, seen)) return;
+  const items = NEWS.filter(([v]) => newer(v, seen) && !newer(v, cur)).slice(0, 4); mark();
+  if(items.length && !M) newsShow(items);
+}
 function newer(a, b){ const x = verParts(a), y = verParts(b); for(let i=0;i<Math.max(x.length,y.length);i++){ const d = (x[i]||0) - (y[i]||0); if(d) return d > 0; } return false; }
 function checkUpdates(quiet){
   if(!canUpdate()) return;
@@ -3357,7 +3376,7 @@ function vSettings(){
       <div class="seg">${[['auto','Automatique'],['portrait','Portrait'],['landscape','Paysage']].map(([v,l]) => `<button data-a="setOrient" data-v="${v}" class="${orientPref()===v?'on':''}">${l}</button>`).join('')}</div></div>
     <h2 class="sec">Données</h2>
     <div class="card" style="padding:14px"><p style="margin:0">${db.players.length} joueurs · ${db.games.length} parties</p></div>
-    <p class="hint" style="margin-top:22px;text-align:center">Pointage · version ${esc(appVersion() || '?')}${bridge ? '' : ' (web)'}</p>
+    <p class="hint" style="margin-top:22px;text-align:center">Pointage · version ${esc(appVersion() || '?')}${bridge ? '' : ' (web)'} · <button class="linkbtn" data-a="news" style="background:none;border:0;padding:0;color:var(--brand);font:inherit;text-decoration:underline;cursor:pointer">Quoi de neuf ?</button></p>
     <input type="file" id="importFile" accept="application/json,.json" style="display:none">
   </main>`;
 }
@@ -3623,6 +3642,7 @@ function openMenu(){
 // Cherche la réponse dans : réponses rapides (ci-dessous), règles de chaque jeu, nos règles maison, manuel (inséré au build).
 const HELP_MANUAL = /*HELP*/[]/*HELP*/;
 const HELP_FAQ = [
+  {q:['quoi de neuf','nouveautés','nouveauté','ce qui a changé','nouvelle version'], a:'Après une mise à jour, l’app montre ses nouveautés une fois, à la première ouverture. Pour les revoir : Réglages, tout en bas, « Quoi de neuf ? ».'},
   {q:['dame de pique','jeu de coeurs','hearts','grand chelem','passer trois cartes','sens de la passe'], a:'À la Dame de pique, chaque cœur pris vaut 1 point et la dame de pique 13 ; le plus bas total gagne quand quelqu’un atteint 100. Inscrivez les cœurs de chacun avec − et +, puis touchez qui a pris la dame : l’app vérifie que les cœurs font 13 et détecte le grand chelem (🌙). Le bandeau du brasseur indique le sens de la passe de 3 cartes. En équipes, on inscrit chaque joueur et l’app additionne les points des partenaires.'},
   {q:['battleships','bataille navale','guerre navale','placer mes navires','tirer','couler'], a:'Battleships se joue à 2 téléphones : commencez la partie, touchez « Inviter l’adversaire » et faites scanner le code QR. Chacun place ses 5 navires (touchez un navire puis sa case, ou « Au hasard »), puis tire à son tour sur la mer adverse. L’autre téléphone répond tout seul : à l’eau, touché ou coulé.'},
   {q:['clue','cluedo','carnet de détective','noter une hypothèse','faire une hypothèse au clue','accuser au clue'], a:'Au Clue, chaque téléphone est un carnet secret. Touchez une case pour la marquer : ✗ n’a pas, ✓ l’a, ? et – au crayon. Notez les hypothèses avec « Noter une hypothèse » : l’app fait les déductions en bleu. À plusieurs téléphones, partagez la partie en direct : les hypothèses arrivent sur tous les téléphones.'},
@@ -5204,6 +5224,7 @@ const A = {
   setTeams: el => { readSetupFields(); S.setupOpts = Object.assign(S.setupOpts||{}, {teams: el.dataset.v === '1'}); render(); },
   setNTeams: el => { readSetupFields(); S.setupOpts = Object.assign(S.setupOpts||{}, {nteams: Number(el.dataset.v)}); render(); },
   setTeamOf: el => { readSetupFields(); S.teamOf = Object.assign(S.teamOf||{}, {[el.dataset.k]: Number(el.dataset.v)}); render(); },
+  news: () => newsShow(NEWS.slice(0, 4)),
   setMoon: el => { readSetupFields(); S.setupOpts = Object.assign(S.setupOpts||{}, {moon: el.dataset.v}); render(); },
   dmH: el => dmStep(el.dataset.k, Number(el.dataset.d)),
   setUnoMode: el => { readSetupFields(); S.setupOpts = Object.assign(S.setupOpts||{}, {mode: el.dataset.v}); render(); },
@@ -5616,6 +5637,7 @@ syncSoon(1500);
 setTimeout(liveInboxLoop, 2000);
 window.addEventListener('hashchange', () => { const lp = liveParse(location.hash); if(lp && !(S.live && S.live.id === lp.id)) liveJoin(lp); const sp = syncParse(location.hash); if(sp) syncJoinAsk(sp); });
 setTimeout(() => fbFlush(true), 2500);
+setTimeout(newsCheck, 900);
 // vérification discrète, au plus une fois par jour
 try{ const last = Number(localStorage.getItem('pointage.lastCheck')||0); if(canUpdate() && Date.now() - last > 20*3600*1000) setTimeout(() => checkUpdates(true), 1500); }catch(e){}
 </script>

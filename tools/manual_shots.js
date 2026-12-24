@@ -18,7 +18,7 @@ const LANDING = 'file://' + path.resolve(__dirname, '../../pointage-repo/docs/in
       installUpdate() {}, backupInfo: () => JSON.stringify({ folder: 'Documents', last: Date.now() - 120000 }),
       pickBackupFolder() {}, writeBackup() {}, aiApps: () => JSON.stringify([{ pkg: 'com.google.android.apps.bard', name: 'Gemini' }, { pkg: 'com.openai.chatgpt', name: 'ChatGPT' }]), askAi() {}, listVoices() { setTimeout(() => window.onVoices(JSON.stringify([{ name: 'fr-ca-x-caa-local', lang: 'fr-CA', quality: 400, network: false, installed: true, best: true }, { name: 'fr-ca-x-cab-network', lang: 'fr-CA', quality: 400, network: true, installed: true }, { name: 'fr-fr-x-frd-local', lang: 'fr-FR', quality: 300, network: false, installed: true }])), 10); }, setVoice() {}, speak() {}, stopSpeaking() {}, listen() { setTimeout(() => window.onSpeech(JSON.stringify(['trois cinq et un un'])), 20); }
     };
-    try { localStorage.setItem('pointage.autobackup', '1'); localStorage.setItem('pointage.lastCheck', String(Date.now())); localStorage.setItem('pointage.fbname', 'Roger'); } catch (e) {}
+    try { localStorage.setItem('pointage.autobackup', '1'); localStorage.setItem('pointage.lastCheck', String(Date.now())); localStorage.setItem('pointage.fbname', 'Roger'); localStorage.setItem('pointage.seenVer', VER_); } catch (e) {}
   }, VER);
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', e => errs.push(e.message));

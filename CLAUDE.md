@@ -99,13 +99,14 @@ Application familiale de feuilles de pointage (Android + app web). Propriétaire
 ## Publier une version
 
 1. Monter `versionCode` (+1) et `versionName` dans `AndroidManifest.xml`.
-2. Tester : `tests/run.sh` (46 tests Playwright, téléphone et tablette, relais simulé `tests/mockrelay.js` ;
+2. Tester : `tests/run.sh` (47 tests Playwright, téléphone et tablette, relais simulé `tests/mockrelay.js` ;
    voir `tests/README.md`). GitHub les relance à chaque push (`.github/workflows/tests.yml`). Nouveau test : `tests/testXXX.js`
    avec `const T = require('./_env')` (T.app, T.build, T.src, T.out).
 3. `AAPT2=… ANDROID_JAR=… DX_JAR=… ./build.sh` (aapt2, android.jar API 29, dx 30.0.2 ; signature apksig
    par uber-apk-signer avec `keystore/pointage.p12`, alias `pointage`, mot de passe `pointage`).
 4. Mettre à jour le manuel (voir plus haut).
-5. Notes de version courtes dans un fichier texte, puis `tools/publish.sh`, commit et push sur `main`.
+5. Ajouter la nouveauté en tête de `NEWS` (index.html : fenêtre « Quoi de neuf ? », newsCheck, localStorage pointage.seenVer,
+   montrée une fois après une mise à jour). Notes de version courtes dans un fichier texte, puis `tools/publish.sh`, commit et push sur `main`.
 6. Vérifier que la clé des rapports n'apparaît en clair nulle part dans le dépôt.
 
 ## Secrets (jamais dans le dépôt public)

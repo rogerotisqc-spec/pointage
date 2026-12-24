@@ -1,7 +1,7 @@
 {
- "version": "6.22",
- "notes": "Nouveau jeu : Dame de pique (cœurs), individuel ou en équipes, avec le sens de la passe et le grand chelem. Merci Cathie !",
- "apk": "https://pointage-ia.rogerotisqc.workers.dev/apk?v=6.22&k=maj",
- "apk2": "https://raw.githubusercontent.com/rogerotisqc-spec/pointage/main/update/Pointage-6.22.apk",
+ "version": "6.23",
+ "notes": "Quoi de neuf ? Après une mise à jour, l’app montre ses nouveautés à la première ouverture (aussi dans Réglages).",
+ "apk": "https://pointage-ia.rogerotisqc.workers.dev/apk?v=6.23&k=maj",
+ "apk2": "https://raw.githubusercontent.com/rogerotisqc-spec/pointage/main/update/Pointage-6.23.apk",
  "size": 250808
 }
