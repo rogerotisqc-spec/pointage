@@ -20,12 +20,19 @@ const { chromium } = require('playwright');
   // 3. Rouverte : plus rien
   await p.reload(); eq('deuxième ouverture', await pop(), null);
   // 4. Version suivante : seulement la nouvelle ligne
-  await p.evaluate(() => { NEWS.unshift(['6.24', 'x']); localStorage.setItem('pointage.seenVer', '6.22'); window.__V = '6.23'; newsCheck(); });
+  await p.evaluate(() => { NEWS.unshift(['6.24', 'x']); localStorage.setItem('pointage.seenVer', '6.22'); window.__V = '6.23'; newsCheck(true); });
   eq('depuis 6.22', await p.$$eval('#modal .card .hint', e => e.map(x => x.textContent)), ['Version 6.23']);
   await p.evaluate(() => closeModal());
   // 5. Réglages → Quoi de neuf ?
   await p.evaluate(() => tab('settings')); await p.click('[data-a=news]');
   eq('depuis les réglages', (await p.textContent('#modal .mhead h2')).trim(), 'Quoi de neuf ?');
+  // 5b. Nouvelle installation qui commence une partie tout de suite : jamais de fenêtre
+  const p2 = await (await b.newContext({ viewport:{width:390,height:844} })).newPage(); p2.on('pageerror', e => errs.push(e.message));
+  await p2.addInitScript(() => { window.AndroidBridge = { getVersion: () => '6.23', keepScreenOn(){}, setOrientation(){} }; });
+  await p2.goto(T.src); await p2.click('[data-a=setup][data-t=dame]');
+  for (const n of ['A', 'B', 'C']) { await p2.fill('#guestName', n); await p2.click('[data-a=addGuest]'); }
+  await p2.click('[data-a=start]'); await p2.waitForTimeout(1300);
+  eq('partie commencée vite', await p2.$('#modal .mhead h2'), null);
   // 6. Lien de partie en direct : pas de fenêtre
   await p.evaluate(() => { closeModal(); localStorage.setItem('pointage.seenVer', '6.21'); });
   await p.goto(T.src + '#suivre=abc.def'); await p.waitForTimeout(1300);

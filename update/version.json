@@ -1,7 +1,7 @@
 {
- "version": "6.23",
- "notes": "Quoi de neuf ? Après une mise à jour, l’app montre ses nouveautés à la première ouverture (aussi dans Réglages).",
- "apk": "https://pointage-ia.rogerotisqc.workers.dev/apk?v=6.23&k=maj",
- "apk2": "https://raw.githubusercontent.com/rogerotisqc-spec/pointage/main/update/Pointage-6.23.apk",
+ "version": "6.24",
+ "notes": "Correction : la fenêtre « Quoi de neuf ? » ne s’ouvre plus par erreur quand on commence une partie tout de suite après l’installation.",
+ "apk": "https://pointage-ia.rogerotisqc.workers.dev/apk?v=6.24&k=maj",
+ "apk2": "https://raw.githubusercontent.com/rogerotisqc-spec/pointage/main/update/Pointage-6.24.apk",
  "size": 250808
 }

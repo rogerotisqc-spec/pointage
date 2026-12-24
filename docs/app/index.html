@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <style>body{padding-top:env(safe-area-inset-top)} .top{top:env(safe-area-inset-top,0px)}</style>
-<script>window.WEB_VERSION = "6.23";</script>
+<script>window.WEB_VERSION = "6.24";</script>
 
 <style>
 :root{
@@ -3293,14 +3293,16 @@ function newsShow(items){
     <div class="mbody">${items.map(([v, t]) => `<div class="card" style="padding:12px 14px;margin-bottom:10px"><div class="hint" style="margin:0 0 4px;font-weight:700">Version ${esc(v)}</div><p style="margin:0">${esc(t)}</p></div>`).join('')}</div>
     <div class="mfoot"><button class="btn primary" data-a="close">Compris</button></div>`);
 }
-function newsCheck(){
+// had = l'appareil avait déjà des données à l'ouverture (vérifié tout de suite, avant qu'on commence une partie)
+function newsCheck(had){
   const cur = appVersion(); if(!cur || S.live || /#(suivre|relier)=/.test(location.hash)) return;
   let seen = null; try{ seen = localStorage.getItem('pointage.seenVer'); }catch(e){ return; }
   const mark = () => { try{ localStorage.setItem('pointage.seenVer', cur); }catch(e){} };
-  if(!seen){ if(!(db.games.length || db.players.length)) return mark(); seen = '6.21'; }   // déjà installée avant cette fonction
+  if(!seen){ if(!had) return mark(); seen = '6.21'; }   // déjà installée avant cette fonction
   if(!newer(cur, seen)) return;
+  if(M || S.view !== 'home') return;   // déjà occupé ailleurs : on montrera à la prochaine ouverture
   const items = NEWS.filter(([v]) => newer(v, seen) && !newer(v, cur)).slice(0, 4); mark();
-  if(items.length && !M) newsShow(items);
+  if(items.length) newsShow(items);
 }
 function newer(a, b){ const x = verParts(a), y = verParts(b); for(let i=0;i<Math.max(x.length,y.length);i++){ const d = (x[i]||0) - (y[i]||0); if(d) return d > 0; } return false; }
 function checkUpdates(quiet){
@@ -5647,7 +5649,7 @@ syncSoon(1500);
 setTimeout(liveInboxLoop, 2000);
 window.addEventListener('hashchange', () => { const lp = liveParse(location.hash); if(lp && !(S.live && S.live.id === lp.id)) liveJoin(lp); const sp = syncParse(location.hash); if(sp) syncJoinAsk(sp); });
 setTimeout(() => fbFlush(true), 2500);
-setTimeout(newsCheck, 900);
+{ const had = !!(db.games.length || db.players.length); setTimeout(() => newsCheck(had), 900); }
 // vérification discrète, au plus une fois par jour
 try{ const last = Number(localStorage.getItem('pointage.lastCheck')||0); if(canUpdate() && Date.now() - last > 20*3600*1000) setTimeout(() => checkUpdates(true), 1500); }catch(e){}
 </script>
