@@ -1,7 +1,7 @@
 {
- "version": "6.21",
- "notes": "Battleships : explosion plus grave (basse fréquence).",
- "apk": "https://pointage-ia.rogerotisqc.workers.dev/apk?v=6.21&k=maj",
- "apk2": "https://raw.githubusercontent.com/rogerotisqc-spec/pointage/main/update/Pointage-6.21.apk",
- "size": 246697
+ "version": "6.22",
+ "notes": "Nouveau jeu : Dame de pique (cœurs), individuel ou en équipes, avec le sens de la passe et le grand chelem. Merci Cathie !",
+ "apk": "https://pointage-ia.rogerotisqc.workers.dev/apk?v=6.22&k=maj",
+ "apk2": "https://raw.githubusercontent.com/rogerotisqc-spec/pointage/main/update/Pointage-6.22.apk",
+ "size": 250808
 }

@@ -572,6 +572,7 @@ tr.gui .cln{font-weight:800;color:var(--wine)}
 .bsship.sunk{filter:sepia(1) saturate(4) hue-rotate(-30deg) brightness(.75)}
 .bsgrid.enemy .bsship.sunk{opacity:.85}
 .bsship.reveal{opacity:.92;filter:drop-shadow(0 0 2px #fff)}
+.dmstep{display:flex;align-items:center;gap:6px;margin-left:auto}.dmstep .key{width:44px;height:44px;font-size:22px;padding:0}.dmstep b{min-width:30px;text-align:center;font-size:20px}
 </style>
 </head>
 <body>
@@ -693,7 +694,7 @@ const SHARE_URL = 'https://tinyurl.com/pointagef';   // page d'installation (cod
 const QR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><rect width="33" height="33" fill="#fff"/><path d="M2 2h7v1h-7zM11 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM19 2h3v1h-3zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM19 3h1v1h-1zM21 3h2v1h-2zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM12 4h2v1h-2zM17 4h1v1h-1zM21 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM14 5h2v1h-2zM18 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h4v1h-4zM18 6h4v1h-4zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM13 7h2v1h-2zM16 7h3v1h-3zM20 7h2v1h-2zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM14 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h3v1h-3zM18 10h2v1h-2zM26 10h1v1h-1zM29 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h2v1h-2zM15 11h1v1h-1zM17 11h4v1h-4zM22 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM3 12h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h3v1h-3zM16 12h3v1h-3zM23 12h4v1h-4zM28 12h3v1h-3zM2 13h1v1h-1zM4 13h2v1h-2zM10 13h1v1h-1zM12 13h2v1h-2zM15 13h2v1h-2zM18 13h2v1h-2zM22 13h1v1h-1zM25 13h2v1h-2zM29 13h1v1h-1zM2 14h2v1h-2zM7 14h3v1h-3zM11 14h1v1h-1zM14 14h1v1h-1zM16 14h2v1h-2zM19 14h1v1h-1zM21 14h5v1h-5zM27 14h1v1h-1zM29 14h2v1h-2zM2 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM11 15h2v1h-2zM14 15h1v1h-1zM16 15h2v1h-2zM19 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM30 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM15 16h1v1h-1zM20 16h1v1h-1zM24 16h1v1h-1zM27 16h1v1h-1zM29 16h2v1h-2zM4 17h1v1h-1zM6 17h1v1h-1zM9 17h2v1h-2zM13 17h2v1h-2zM17 17h1v1h-1zM19 17h6v1h-6zM26 17h2v1h-2zM29 17h1v1h-1zM3 18h3v1h-3zM8 18h1v1h-1zM11 18h2v1h-2zM18 18h2v1h-2zM21 18h4v1h-4zM27 18h1v1h-1zM29 18h2v1h-2zM7 19h1v1h-1zM11 19h1v1h-1zM14 19h2v1h-2zM17 19h3v1h-3zM22 19h3v1h-3zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM5 20h2v1h-2zM8 20h1v1h-1zM11 20h2v1h-2zM14 20h1v1h-1zM16 20h4v1h-4zM23 20h1v1h-1zM25 20h2v1h-2zM29 20h2v1h-2zM3 21h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h3v1h-3zM15 21h2v1h-2zM18 21h3v1h-3zM22 21h2v1h-2zM25 21h3v1h-3zM29 21h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM14 22h1v1h-1zM16 22h2v1h-2zM19 22h1v1h-1zM21 22h6v1h-6zM10 23h3v1h-3zM14 23h1v1h-1zM16 23h2v1h-2zM19 23h1v1h-1zM21 23h2v1h-2zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM11 24h2v1h-2zM14 24h2v1h-2zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM19 25h2v1h-2zM22 25h1v1h-1zM26 25h2v1h-2zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM18 26h2v1h-2zM22 26h5v1h-5zM29 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM12 27h2v1h-2zM15 27h1v1h-1zM17 27h3v1h-3zM22 27h2v1h-2zM25 27h2v1h-2zM28 27h1v1h-1zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h3v1h-3zM14 28h1v1h-1zM17 28h3v1h-3zM22 28h1v1h-1zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM12 29h3v1h-3zM18 29h2v1h-2zM21 29h2v1h-2zM24 29h2v1h-2zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h2v1h-2zM20 30h3v1h-3zM25 30h3v1h-3zM29 30h2v1h-2z" fill="#000"/></svg>';
 // Accueil : jeux classés par catégorie, en ordre alphabétique dans chaque catégorie
 const CATS = [
-  ['Jeux de cartes', ['flip7', 'millebornes', 'phase10', 'playnine', 'skipbo', 'skyjo', 'uno', 'wizard']],
+  ['Jeux de cartes', ['dame', 'flip7', 'millebornes', 'phase10', 'playnine', 'skipbo', 'skyjo', 'uno', 'wizard']],
   ['Jeux de dés', ['farkle', 'yahtzee']],
   ['Dominos et tuiles', ['train', 'triomino']],
   ['Jeux de plateau', ['acquire', 'navale', 'clue', 'scrabble']],
@@ -718,6 +719,7 @@ const GAMES = {
   scrabble:   {name:'Scrabble',       color:'#9c6b2f', badge:'S',  desc:'Calcul des mots · fin de partie', round:'Tour'},
   farkle:     {name:'Farkle',       color:'#0b7285', badge:'⚄',  desc:'Entrée à 1 000 · partie à 25 000', round:'Tour'},
   navale:     {name:'Battleships',  color:'#1b4f72', badge:'⚓', desc:'Bataille navale · 2 téléphones en direct', round:'Tir'},
+  dame:       {name:'Dame de pique', color:'#37474f', badge:'♠', desc:'Cœurs · individuel ou en équipes · 100', round:'Manche', target:100, low:true},
   clue:       {name:'Clue',         color:'#7b1e2b', badge:'🔍', desc:'Carnet de détective secret · 2 à 6', round:'Tour'}
 };
 catSort();
@@ -740,7 +742,7 @@ const PHASE_EXPL = ['Deux groupes de 3 cartes de même chiffre.','Trois cartes d
   '7 chiffres qui se suivent, couleurs mélangées.','8 chiffres qui se suivent, couleurs mélangées.','9 chiffres qui se suivent, couleurs mélangées.','Deux groupes de 4 cartes de même chiffre.',
   '7 cartes de la même couleur, n’importe quels chiffres.','Cinq cartes de même chiffre et deux autres de même chiffre.','Cinq cartes de même chiffre et trois autres de même chiffre.'];
 // Équipes : g.players contient les équipes (pour le pointage) ; g.members[clé d'équipe] les vrais joueurs ; g.seat l'ordre autour de la table
-const TEAM_GAMES = ['skipbo', 'millebornes'];
+const TEAM_GAMES = ['skipbo', 'millebornes', 'dame'];
 function realPlayers(g){ return g.team ? g.seat : g.players; }
 function membersOf(g, p){ return g.team ? (g.members[p.key] || []) : [p]; }
 function isTurnGame(g){ return g.type === 'farkle' || g.type === 'scrabble' || g.type === 'triomino'; }
@@ -921,6 +923,21 @@ function rulesHtml(type, g){
       <li><b>Colonne de trois cartes identiques</b> : elle est retirée du jeu (elle ne compte plus).</li></ul>
     <h3>Fin de manche</h3><p>Quand un joueur a retourné ses 12 cartes, chacun des autres joue un dernier tour. On retourne alors toutes les cartes et chacun additionne ses cartes.</p>
     <h3>Doublement</h3><p>Si le joueur qui a terminé la manche <b>n’a pas strictement le plus bas pointage</b> de la manche, son pointage est <b>doublé</b> (seulement s’il est positif). Une égalité avec le plus bas compte aussi : il est doublé. L’app applique cette règle quand vous indiquez qui a terminé.</p>`;
+  case 'dame': { const tg = fmt((g && g.opts.target) || 100), plus = !g || g.opts.moon !== 'minus', jack = g && g.opts.jack;
+    return `
+    <h3>Joueurs</h3><p><b>3 à 6 joueurs</b> (idéal à 4), chacun pour soi ou <b>en équipes</b> (par exemple 2 équipes de 2, partenaires assis face à face). On joue avec un jeu de 52 cartes ; à 3, 5 ou 6 joueurs, on retire quelques petites cartes (2 de trèfle, 2 de carreau…) pour que tout le monde ait le même nombre de cartes.</p>
+    <h3>But</h3><p>Prendre le moins de points possible. La partie s’arrête quand un joueur (ou une équipe) atteint ${tg} points : <b>le plus bas total gagne</b>.</p>
+    <h3>La passe</h3><p>Avant de jouer, chacun passe 3 cartes à un voisin. À 4 joueurs : à gauche, à droite, en face, puis pas de passe, et on recommence. À 3, 5 ou 6 joueurs : à gauche, à droite, puis pas de passe. L’app l’indique dans le bandeau du brasseur.</p>
+    <h3>Un tour</h3><ul>
+      <li>Celui qui a le 2 de trèfle commence. Chacun doit fournir la couleur demandée s’il le peut ; sinon, il joue la carte de son choix.</li>
+      <li>La plus haute carte de la couleur demandée remporte le pli.</li>
+      <li>On ne peut pas commencer un pli avec un cœur tant qu’un cœur n’a pas été joué (cœurs « brisés »).</li></ul>
+    <h3>Les points</h3><ul>
+      <li>Chaque <b>cœur</b> pris : <b>1 point</b> (13 cœurs).</li>
+      <li>La <b>dame de pique</b> : <b>13 points</b>. Total de la manche : 26 points.</li>
+      ${jack ? '<li>Variante choisie : le <b>valet de carreau</b> enlève <b>10 points</b> à celui qui le prend.</li>' : '<li>Variante possible : le valet de carreau enlève 10 points (à cocher au début de la partie).</li>'}</ul>
+    <h3>Grand chelem</h3><p>Celui qui prend <b>tous les cœurs et la dame de pique</b> réussit le grand chelem : ${plus ? 'il marque 0 et <b>chacun des autres prend 26 points</b>' : 'il <b>enlève 26 points</b> à son total, les autres marquent 0'}. En équipes, le grand chelem compte quand l’équipe a pris tous ces points à elle seule.</p>
+    <h3>En équipes</h3><p>On inscrit les cœurs de chaque joueur ; l’app additionne les points des partenaires. Le brassage passe quand même d’un joueur au suivant autour de la table.</p>`; }
   case 'navale': return `
     <h3>Joueurs</h3><p><b>2 joueurs</b>, chacun avec son téléphone (partie en direct).</p>
     <h3>But</h3><p>Couler toute la flotte de l’adversaire avant qu’il ne coule la vôtre.</p>
@@ -1153,7 +1170,10 @@ const SPK_OFF = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" str
 function annOn(){ try{ return localStorage.getItem('pointage.annonce') === '1'; }catch(e){ return false; } }
 function annBtn(){ if(S.live) return ''; const on = annOn(); return `<button class="spk ${on ? 'on' : ''}" data-a="annonce" aria-pressed="${on}" aria-label="${on ? 'Annonces à voix haute (brasseur, gagnant) : activées (toucher pour couper)' : 'Annonces à voix haute (brasseur, gagnant) : coupées (toucher pour activer)'}">${on ? SPK_ON : SPK_OFF}</button>`; }
 const ANN = {};
-function annText(g){ return `${GAMES[g.type].round} ${g.rounds.length + 1} : c’est à ${dealerName(g)} de brasser.`; }
+function annText(g){ const ps = g.type === 'dame' ? dmPass(g, g.rounds.length) : '';
+  return `${GAMES[g.type].round} ${g.rounds.length + 1} : c’est à ${dealerName(g)} de brasser.` + (ps ? (ps === 'pas de passe' ? ' Pas de passe cette manche.' : ' Passez trois cartes ' + ps + '.') : ''); }
+// Dame de pique : sens de la passe de 3 cartes (à 4 joueurs : gauche, droite, en face, aucune ; sinon gauche, droite, aucune)
+function dmPass(g, i){ const L = realPlayers(g).length === 4 ? ['à gauche', 'à droite', 'en face', 'pas de passe'] : ['à gauche', 'à droite', 'pas de passe']; return L[((i % L.length) + L.length) % L.length]; }
 function annCheck(){
   const g = !S.live && curGame(); if(!g) return;
   const n = g.rounds.length, was = ANN[g.id]; ANN[g.id] = n;
@@ -1170,7 +1190,7 @@ function annWinner(g){ if(g.type !== 'clue' && !S.live && annOn() && speakOk()){
 function dealerBanner(g){
   if(g.type === 'clue' || g.type === 'navale' || isTurnGame(g) || g.finished || endInfo(g) || (g.opts.holes && g.rounds.length >= g.opts.holes) || ((g.type === 'wizard' || g.type === 'train') && g.rounds.length >= g.opts.rounds)) return '';
   const G = GAMES[g.type];
-  return `<div class="dealer"><button class="dmain" data-a="dealer"><span class="ic">🃏</span><div class="grow">À <b>${esc(dealerName(g))}</b> de brasser<small>${G.round} ${g.rounds.length + 1}</small></div><span class="chg">Changer</span></button>${annBtn()}</div>`;
+  return `<div class="dealer"><button class="dmain" data-a="dealer"><span class="ic">🃏</span><div class="grow">À <b>${esc(dealerName(g))}</b> de brasser<small>${G.round} ${g.rounds.length + 1}${g.type === 'dame' ? ' · ' + (dmPass(g, g.rounds.length) === 'pas de passe' ? 'pas de passe' : 'passe de 3 cartes ' + dmPass(g, g.rounds.length)) : ''}</small></div><span class="chg">Changer</span></button>${annBtn()}</div>`;
 }
 
 /* ====================== État de l'interface ====================== */
@@ -1325,8 +1345,13 @@ function vSetup(){
           ${S.sel.length ? `<div style="margin-top:10px">${S.sel.map((k, i) => { const cur = teamIdx(k, i, nt);
             return `<div class="line"><div class="l"><b>${esc(nameOf(k))}</b></div><div class="seg" style="width:${nt*58}px">${[...Array(nt).keys()].map(t => `<button data-a="setTeamOf" data-k="${k}" data-v="${t}" class="${cur===t?'on':''}">${tn[t]}</button>`).join('')}</div></div>`; }).join('')}</div>
             <p class="hint">Partenaires assis ${nt === 2 ? 'face à face' : 'en alternance'}. ${teamSummary(nt, nameOf)}</p>` : '<p class="hint">Choisissez d’abord les joueurs ci-dessus.</p>'}` :
-          `<p class="hint">${type === 'skipbo' ? 'Chacun pour soi : le gagnant de la manche marque 25 + 5 par carte restante dans le talon des autres.' : 'Chacun pour soi : chaque joueur a son propre jeu de bornes et de bottes.'}</p>`}` + opts;
+          `<p class="hint">${type === 'skipbo' ? 'Chacun pour soi : le gagnant de la manche marque 25 + 5 par carte restante dans le talon des autres.' : type === 'dame' ? 'Chacun pour soi : chaque cœur vaut 1 point, la dame de pique 13.' : 'Chacun pour soi : chaque joueur a son propre jeu de bornes et de bottes.'}</p>`}` + opts;
     }
+    if(type === 'dame'){ const plus = (o.moon || db.dameMoon || 'plus') === 'plus';
+      opts += `<label class="lbl">Grand chelem (tous les cœurs et la dame de pique)</label>
+      <div class="seg"><button data-a="setMoon" data-v="plus" class="${plus?'on':''}">Les autres + 26</button><button data-a="setMoon" data-v="minus" class="${!plus?'on':''}">Le tireur − 26</button></div>
+      <label class="chk"><input type="checkbox" id="o-dmjack" ${(o.jack != null ? o.jack : db.dameJack) ? 'checked' : ''}> Variante : le valet de carreau enlève 10 points</label>
+      <p class="hint">${S.sel.length && (S.sel.length < 3 || S.sel.length > 6) ? '<b>La dame de pique se joue de 3 à 6 joueurs.</b>' : 'De 3 à 6 joueurs, idéal à 4.'}</p>`; }
     if(type === 'uno'){ const off = (o.mode || db.unoMode || 'official') === 'official';
       opts = `<label class="lbl">Façon de compter</label>
       <div class="seg"><button data-a="setUnoMode" data-v="official" class="${off?'on':''}">Officielle</button><button data-a="setUnoMode" data-v="house" class="${!off?'on':''}">Maison</button></div>
@@ -1359,6 +1384,7 @@ function readSetupFields(){
   if($('o-wznoeven')) o.noEven = $('o-wznoeven').checked;
   if($('o-trstart')) o.startBonus = $('o-trstart').checked;
   if($('o-mtblank')) o.blank50 = $('o-mtblank').checked;
+  if($('o-dmjack')) o.jack = $('o-dmjack').checked;
   if($('cln-sus-0')){ const c = clSetup(), d = clDeck(c.ed, null); c.names = {}; CL_CAT.forEach(([cat]) => { c.names[cat] = d[cat].map((x, i) => { const v = ($('cln-' + cat + '-' + i).value || '').trim(); return v || x.n; }); }); }
   if($('f-target')){
     o.f = {}; ['target','entry','penFrom','pen','straight','pairs'].forEach(k => o.f[k] = num($('f-'+k).value));
@@ -1376,6 +1402,7 @@ function startGame(){
   if(type === 'train' && S.sel.length < 2) return toast('Il faut au moins 2 joueurs');
   if(type === 'clue' && (S.sel.length < 2 || S.sel.length > 6)) return toast('Clue se joue de 2 à 6 joueurs');
   if(type === 'navale' && S.sel.length !== 2) return toast('Battleships se joue à 2 joueurs');
+  if(type === 'dame' && (S.sel.length < 3 || S.sel.length > 6)) return toast('La dame de pique se joue de 3 à 6 joueurs');
   if(TEAM_GAMES.includes(type) && o.teams && S.sel.length < (o.nteams || 2)) return toast('Il faut au moins un joueur par équipe');
   const players = S.sel.map(k => {
     const p = db.players.find(x => x.id === k);
@@ -1398,6 +1425,7 @@ function startGame(){
   else if(type === 'clue'){ const c = clSetupChars(); opts.cl = clDeck(c.ed, clSetupNames(c)); opts.clue = {ed: c.ed, names: c.names || null, chars: Object.assign({}, c.chars), me: c.me}; db.clEd = c.ed; if(c.names){ db.clNames = db.clNames || {}; db.clNames[c.ed] = c.names; } }
   else if(type === 'farkle'){ opts.f = Object.assign({}, FD, db.farkle, o.f||{}); db.farkle = Object.assign({}, opts.f); }
   else if(G.target){ opts.target = o.target || G.target; }
+  if(type === 'dame'){ opts.moon = (o.moon || db.dameMoon) === 'minus' ? 'minus' : 'plus'; opts.jack = o.jack != null ? !!o.jack : !!db.dameJack; db.dameMoon = opts.moon; db.dameJack = opts.jack; }
   if(type === 'uno'){ opts.mode = o.mode || db.unoMode || 'official'; opts.low = opts.mode === 'house'; db.unoMode = opts.mode; }
   const title = type === 'generic' ? (S.setupTitle||'').trim() : '';
   if(title && !db.titles.some(t => t.toLowerCase() === title.toLowerCase())) db.titles.unshift(title);
@@ -2241,12 +2269,14 @@ function vSheet(){
     <tbody>${g.rounds.map((rd,i) => `<tr><td class="lbl">${g.type === 'train' ? `${i+1} <small>(double ${mtDouble(g, i)})</small>` : G.round + ' ' + (i+1)}</td>${g.players.map(p => {
         const v = rd.s[p.key]; const has = v !== undefined && v !== null;
         const tick = '';
-        const extra = (g.type==='skipbo' || g.type==='uno' || g.type==='train') && rd.m && rd.m.w === p.key ? ' 🏁' : (g.type==='skyjo' && rd.m && rd.m.fin === p.key ? (rd.m.doubled ? ' <small class="neg">×2</small>' : ' 🏁') : '');
+        const extra = (g.type==='skipbo' || g.type==='uno' || g.type==='train') && rd.m && rd.m.w === p.key ? ' 🏁' : (g.type==='skyjo' && rd.m && rd.m.fin === p.key ? (rd.m.doubled ? ' <small class="neg">×2</small>' : ' 🏁') : '')
+          + (g.type==='dame' && rd.m ? (rd.m.gc === p.key ? ' 🌙' : '') + (rd.m.q && (dmUnit(g, rd.m.q) || {}).key === p.key && rd.m.gc !== p.key ? ' ♠' : '') + (g.opts.jack && rd.m.j && (dmUnit(g, rd.m.j) || {}).key === p.key ? ' ♦' : '') : '');
         return `<td><button data-a="editRound" data-i="${i}" class="num-t ${v<0?'neg':''}">${has?fmt(v):'–'}${tick}${extra}</button></td>`; }).join('')}</tr>`).join('')}</tbody>
     <tfoot><tr><td class="lbl">Total</td>${g.players.map(p=>`<td class="num-t ${t[p.key]<0?'neg':''}">${fmt(t[p.key])}</td>`).join('')}</tr></tfoot></table></div>`;
   const legend = !g.rounds.length ? '' : g.type === 'skipbo' ? (g.team ? '🏁 : l’équipe qui a gagné la manche (un partenaire a vidé son talon).' : '🏁 : le joueur qui a vidé son talon et gagné la manche.')
     : g.type === 'uno' && g.rounds.some(rd => rd.m && rd.m.w) ? '🏁 : le joueur qui n’avait plus de cartes ; il marque les cartes des autres.'
     : g.type === 'skyjo' ? '🏁 : le joueur qui a terminé la manche · ×2 : son pointage a été doublé.'
+    : g.type === 'dame' ? `♠ : ${g.team ? 'l’équipe qui a' : 'a'} pris la dame de pique · 🌙 : grand chelem (tous les cœurs et la dame)${g.opts.jack ? ' · ♦ : valet de carreau (−10)' : ''}. Touchez une manche pour la corriger.`
     : g.type === 'train' ? '🏁 : le joueur qui a posé tous ses dominos (0 point). Touchez une manche pour la corriger.' : '';
   if(legend) table += `<p class="hint" style="margin:8px 18px 0">${legend}</p>`;
   const next = g.rounds.length + 1;
@@ -3367,6 +3397,17 @@ function openRound(idx){
       <div class="ptabs" id="mb-tabs"></div><div class="mbody" id="mb-body"></div>
       <div class="mfoot">${editing?`<button class="btn danger" data-a="delRound">Supprimer</button>`:''}<button class="btn" data-a="mbNext">${g.team ? 'Équipe suivante ›' : 'Joueur suivant ›'}</button><button class="btn primary" data-a="saveRound">Enregistrer</button></div>`);
     M.type = g.type; M.round = editing ? idx : null; mbRender(); return;
+  } else if(g.type === 'dame'){
+    const m0 = rd.m || {}, seat = realPlayers(g);
+    M = {round:idx, dm:{h:{}}}; seat.forEach(x => M.dm.h[x.key] = m0.h && m0.h[x.key] != null ? m0.h[x.key] : 0);
+    const team = x => g.team ? ` <span class="hint" style="margin:0">· équipe ${esc(dmUnit(g, x.key).team)}</span>` : '';
+    const chips = (nm, cur) => `<div class="chips" style="margin-bottom:12px">${seat.map(x => `<label class="chip" style="padding-left:12px"><input type="radio" name="${nm}" value="${x.key}" ${cur === x.key ? 'checked' : ''} style="accent-color:var(--brand)"> ${esc(x.name)}</label>`).join('')}</div>`;
+    body = `<p class="hint" style="margin:0 0 10px">${dmPass(g, editing ? idx : g.rounds.length) === 'pas de passe' ? 'Manche sans passe.' : 'Passe de 3 cartes ' + dmPass(g, editing ? idx : g.rounds.length) + '.'} Inscrivez les cœurs pris par chacun.</p>
+      ${seat.map(x => `<div class="card prow"><div class="ph"><span class="av" style="background:${x.color}">${initial(x.name)}</span><div class="nm">${esc(x.name)}${team(x)}</div>
+        <div class="dmstep"><button class="key" data-a="dmH" data-k="${x.key}" data-d="-1" aria-label="Un cœur de moins">−</button><b class="num-t" id="dmh-${x.key}">0</b><button class="key" data-a="dmH" data-k="${x.key}" data-d="1" aria-label="Un cœur de plus">+</button></div></div></div>`).join('')}
+      <p style="margin:14px 0 8px;font-weight:700">♠ Qui a pris la dame de pique ?</p>${chips('dmq', m0.q)}
+      ${g.opts.jack ? `<p style="margin:0 0 8px;font-weight:700">♦ Qui a pris le valet de carreau ? <span class="hint" style="font-weight:400">(−10)</span></p>${chips('dmj', m0.j)}` : ''}
+      <div class="card prow" id="dmSum"></div>`;
   } else if(g.type === 'uno' && g.opts.mode === 'official'){
     M = {round:idx};
     const w = (rd.m||{}).w; const left = (rd.m||{}).left || {};
@@ -3425,10 +3466,11 @@ function openRound(idx){
     <div class="mfoot">${editing?`<button class="btn danger" data-a="delRound">Supprimer</button>`:''}<button class="btn primary" data-a="saveRound">Enregistrer</button></div>`);
   M.type = g.type; M.round = editing ? idx : null;
   if(g.type === 'skipbo') sbUpdate();
+  if(g.type === 'dame') dmUpdate();
   if(g.type === 'uno' && g.opts.mode === 'official') unoUpdate();
   if(M.p9) Object.keys(M.p9).forEach(p9Render);
   if(M.sk) Object.keys(M.sk).forEach(skRender);
-  setTimeout(() => { const first = document.querySelector('#modal .num input'); if(first && !editing && g.type!=='skipbo') first.focus(); }, 120);
+  setTimeout(() => { const first = document.querySelector('#modal .num input'); if(first && !editing && g.type!=='skipbo' && g.type!=='dame') first.focus(); }, 120);
 }
 function skScore(c){
   let pts = 0; const gone = [];
@@ -3464,6 +3506,30 @@ function p9Render(pk){
   if(filled) $('in-'+pk).value = sc.pts;
   $('p9e-'+pk).innerHTML = filled ? `${filled}/8 cartes · ${sc.parts.join(' + ').replace(/\+ -/g,'− ')}${sc.bonus?` · bonus ${fmt(sc.bonus)}`:''} = <b>${fmt(sc.pts)}</b>` : 'Touchez une carte, puis sa valeur. Les colonnes identiques s’annulent.';
 }
+// Dame de pique : l'unité de pointage d'un joueur (lui-même, ou son équipe)
+function dmUnit(g, sk){ return g.team ? g.players.find(t => (g.members[t.key] || []).some(x => x.key === sk)) : g.players.find(p => p.key === sk); }
+function dmScore(g, m){
+  const s = {}, raw = {}; g.players.forEach(p => { s[p.key] = 0; raw[p.key] = 0; });
+  let hearts = 0; const uh = {};
+  realPlayers(g).forEach(x => { const u = dmUnit(g, x.key); if(!u) return; const h = Math.max(0, Number((m.h || {})[x.key]) || 0); hearts += h; uh[u.key] = (uh[u.key] || 0) + h; raw[u.key] += h; });
+  const uq = m.q ? dmUnit(g, m.q) : null, uj = m.j && g.opts.jack ? dmUnit(g, m.j) : null;
+  if(uq) raw[uq.key] += 13;
+  const gc = uq && uh[uq.key] === 13 ? uq.key : null;
+  g.players.forEach(p => s[p.key] = gc ? (g.opts.moon === 'minus' ? (p.key === gc ? -26 : 0) : (p.key === gc ? 0 : 26)) : raw[p.key]);
+  if(uj) s[uj.key] -= 10;
+  return {s, gc, hearts};
+}
+function dmStep(sk, d){ if(!M || !M.dm) return; const h = M.dm.h, others = Object.keys(h).reduce((a, k) => a + (k === sk ? 0 : h[k]), 0);
+  h[sk] = Math.max(0, Math.min(13 - others, h[sk] + d)); if(d > 0 && h[sk] + others >= 13 && h[sk] === 13 - others && others + h[sk] === 13) haptic(15); dmUpdate(); }
+function dmRead(){ return {h: Object.assign({}, M.dm.h), q: (document.querySelector('input[name=dmq]:checked') || {}).value || null, j: (document.querySelector('input[name=dmj]:checked') || {}).value || null}; }
+function dmUpdate(){
+  const g = curGame(); if(!M || !M.dm) return; const m = dmRead(), r = dmScore(g, m);
+  Object.keys(m.h).forEach(k => { const e = $('dmh-' + k); if(e) e.textContent = m.h[k]; });
+  const box = $('dmSum'); if(!box) return;
+  box.innerHTML = `<div class="ph"><div class="nm">Cœurs inscrits</div><div class="ptotal num-t ${r.hearts === 13 ? '' : 'neg'}">${r.hearts} / 13</div></div>
+    ${r.gc ? `<p style="margin:6px 0;font-weight:700">🌙 Grand chelem pour ${esc(g.players.find(p => p.key === r.gc).name)} !</p>` : ''}
+    <p class="hint" style="margin:4px 0 0">${g.players.map(p => esc(g.team ? 'Équipe ' + p.team : p.name) + ' : <b>' + fmt(r.s[p.key]) + '</b>').join(' · ')}</p>`;
+}
 function sbUpdate(){
   const g = curGame(); const w = (document.querySelector('input[name=sbw]:checked')||{}).value;
   let sum = 0;
@@ -3490,6 +3556,15 @@ function saveRound(){
     : g.type === 'skipbo' ? (pk => pk !== sbW && [...document.querySelectorAll(`#modal [data-sb][data-team="${pk}"]`)].every(i => i.value.trim() === ''))
     : (pk => { const i = $('in-' + pk); return !!i && i.value.trim() === ''; });
   if(M.round === null && liveWarn(liveMissing(g, isEmpty))) return;
+  if(g.type === 'dame'){ const m = dmRead(), r = dmScore(g, m);
+    if(r.hearts !== 13){ const b = $('dmSum'); if(b) b.scrollIntoView({block: 'center'}); return toast('Le total des cœurs doit faire 13 (' + r.hearts + ' inscrits)'); }
+    if(!m.q) return toast('Choisissez qui a pris la dame de pique');
+    if(g.opts.jack && !m.j) return toast('Choisissez qui a pris le valet de carreau');
+    m.gc = r.gc; const rd = {s: r.s, m}; if(M.round !== null) g.rounds[M.round] = rd; else g.rounds.push(rd);
+    const isNew = M.round === null; g.updated = Date.now(); save(); closeModal(); render();
+    if(r.gc) toast('🌙 Grand chelem : ' + g.players.find(p => p.key === r.gc).name + ' !');
+    const e = endInfo(g); if(e && !g.finished) toast('🏁 ' + e); else if(isNew && !r.gc) toast('🃏 À ' + dealerName(g) + ' de brasser · ' + dmPass(g, g.rounds.length));
+    return; }
   if(g.type === 'skyjo' && M.skClaim && !document.querySelector('input[name=skfin]:checked')){
     const w = $('skClaim'); if(w){ w.scrollIntoView({block: 'center'}); w.animate([{opacity: .3}, {opacity: 1}], {duration: 300, iterations: 2}); }
     return toast('Choisissez qui a retourné toutes ses cartes en premier'); }
@@ -3548,6 +3623,7 @@ function openMenu(){
 // Cherche la réponse dans : réponses rapides (ci-dessous), règles de chaque jeu, nos règles maison, manuel (inséré au build).
 const HELP_MANUAL = /*HELP*/[]/*HELP*/;
 const HELP_FAQ = [
+  {q:['dame de pique','jeu de coeurs','hearts','grand chelem','passer trois cartes','sens de la passe'], a:'À la Dame de pique, chaque cœur pris vaut 1 point et la dame de pique 13 ; le plus bas total gagne quand quelqu’un atteint 100. Inscrivez les cœurs de chacun avec − et +, puis touchez qui a pris la dame : l’app vérifie que les cœurs font 13 et détecte le grand chelem (🌙). Le bandeau du brasseur indique le sens de la passe de 3 cartes. En équipes, on inscrit chaque joueur et l’app additionne les points des partenaires.'},
   {q:['battleships','bataille navale','guerre navale','placer mes navires','tirer','couler'], a:'Battleships se joue à 2 téléphones : commencez la partie, touchez « Inviter l’adversaire » et faites scanner le code QR. Chacun place ses 5 navires (touchez un navire puis sa case, ou « Au hasard »), puis tire à son tour sur la mer adverse. L’autre téléphone répond tout seul : à l’eau, touché ou coulé.'},
   {q:['clue','cluedo','carnet de détective','noter une hypothèse','faire une hypothèse au clue','accuser au clue'], a:'Au Clue, chaque téléphone est un carnet secret. Touchez une case pour la marquer : ✗ n’a pas, ✓ l’a, ? et – au crayon. Notez les hypothèses avec « Noter une hypothèse » : l’app fait les déductions en bleu. À plusieurs téléphones, partagez la partie en direct : les hypothèses arrivent sur tous les téléphones.'},
   {q:['écran noir','rideau','cacher mon carnet','lune'], a:'Au Clue, l’écran devient noir après 20 secondes sans toucher, ou avec le bouton 🌙. Le téléphone ne se verrouille pas. Touchez l’écran pour revoir votre carnet.'},
@@ -3601,7 +3677,7 @@ const HELP_SYN = [
   'supprimer effacer enlever retirer oter detruire jeter', 'corriger modifier changer editer rectifier correction modification erreur trompe tromper',
   'annuler defaire arriere undo', 'retablir refaire', 'brasser distribuer donneur brasseur donner melanger brasse',
   'battleships bataille navale guerre navale navire bateau', 'tirer tir touche coule',
-  'clue cluedo detective enquete carnet', 'hypothese soupcon suggestion', 'accuser accusation enveloppe coupable',
+  'clue cluedo detective enquete carnet', 'coeur coeurs hearts dame pique', 'chelem lune moon', 'hypothese soupcon suggestion', 'accuser accusation enveloppe coupable',
   'invite visiteur ami', 'manche ronde round trou', 'pointage point points score compte compter calculer valeur vaut valent',
   'gagner gagnant victoire vainqueur gagne but objectif', 'regle reglement regles instructions', 'sauvegarde sauvegarder copie backup exporter',
   'importer restaurer recuperer', 'statistique stats record', 'historique ancienne precedente', 'micro vocal voix parler',
@@ -3614,9 +3690,10 @@ const HELP_GAMES = [
   ['skipbo', /\bskip ?-?bo\b|\bskipbo\b|\bskip\b/], ['millebornes', /\b(mille|1000|1 000) ?bornes?\b|\bbornes?\b/],
   ['phase10', /\bphase ?(10|dix)?\b/], ['scrabble', /\bscrabble\b/], ['skyjo', /\bsky ?jo\b|\bskyjo\b/],
   ['wizard', /\bwizard\b|\bsorcier\b|\bmagicien\b/], ['acquire', /\bacquire\b|\bacquerir\b/], ['triomino', /\btri ?o?minos?\b|\btri ?dominos?\b/], ['train', /\btrain mexicain\b|\bpetit train\b|\bmexican train\b|\bdominos?\b/],  ['yahtzee', /\by[ah]+t?z+e+\b|\byahtzee\b|\byams?\b/], ['farkle', /\bjeu de des\b|\b10 ?000\b|\bdix mille\b|\bfarkle\b/],
+  ['dame', /\bdame de pique\b|\bdame\b|\bcoeurs?\b|\bhearts?\b/],
   ['generic', /\bpointage libre\b/]
 ];
-function hNorm(s){ return String(s||'').toLowerCase().replace(/[’']/g, ' ').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/(\d)[\s  ]+(?=\d{3}\b)/g, '$1').replace(/[^a-z0-9]+/g, ' ').trim(); }
+function hNorm(s){ return String(s||'').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[’']/g, ' ').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/(\d)[\s  ]+(?=\d{3}\b)/g, '$1').replace(/[^a-z0-9]+/g, ' ').trim(); }
 function hStem(w){
   if(w.length > 3 && /[sx]$/.test(w)) w = w.slice(0, -1);
   for(const suf of ['ements','ement','ations','ation','euses','euse','eurs','eur','ees','ee','er','ez','es','e','ent','ait','ant'])
@@ -4086,6 +4163,9 @@ function anRoundNote(g, r, pk){
     case 'skyjo': return m.fin === pk ? 'a terminé la manche' + (m.doubled ? ' sans avoir le plus bas : pointage doublé (' + (m.raw ? m.raw[pk] : '?') + ' × 2)' : '') : '';
     case 'train': return m.w === pk ? 'a posé tous ses dominos' : (m.tiles && m.tiles[pk] ? m.tiles[pk].length + ' dominos restants (' + m.tiles[pk].map(t => t[0] + '-' + t[1]).join(', ') + ')' : '');
     case 'phase10': return m.done ? (m.done[pk] ? 'phase réussie' : 'phase pas réussie') : '';
+    case 'dame': { if(!m.h) return ''; const mem = g.team ? (g.members[pk] || []) : g.players.filter(p => p.key === pk), a = [];
+      mem.forEach(x => a.push((g.team ? x.name + ' ' : '') + (m.h[x.key] || 0) + ' cœur' + ((m.h[x.key] || 0) > 1 ? 's' : '') + (m.q === x.key ? ' + dame de pique' : '') + (g.opts.jack && m.j === x.key ? ' + valet de carreau' : '')));
+      if(m.gc === pk) a.push('grand chelem'); return a.join(', '); }
     case 'millebornes': { const x = m[pk]; if(!x) return ''; const km = mbKm(x), a = [fmt(km) + ' km'];
       if(x.b) a.push(x.b + ' botte' + (x.b > 1 ? 's' : '')); if(x.cf) a.push(x.cf + ' coup' + (x.cf > 1 ? 's' : '') + ' fourré' + (x.cf > 1 ? 's' : ''));
       if(x.va === true || (x.va !== false && km >= 1000)) a.push('voyage achevé'); return a.join(', '); }
@@ -4130,6 +4210,9 @@ function anFacts(g){
   if(['uno', 'skipbo', 'train', 'skyjo'].includes(g.type)) keys.forEach(k => { const n = g.rounds.filter(rd => rd.m && (rd.m.w === k || rd.m.fin === k)).length;
     const dbl = g.type === 'skyjo' ? g.rounds.filter(rd => rd.m && rd.m.fin === k && rd.m.doubled).length : 0;
     out.push(`${anName(g, k)} : a terminé ${n} manche${n > 1 ? 's' : ''}${dbl ? ', dont ' + dbl + ' doublée' + (dbl > 1 ? 's' : '') + ' (pas le plus bas)' : ''}.`); });
+  if(g.type === 'dame'){ realPlayers(g).forEach(x => { let q = 0, h = 0; g.rounds.forEach(rd => { if(!rd.m || !rd.m.h) return; if(rd.m.q === x.key) q++; h += rd.m.h[x.key] || 0; });
+      out.push(`${x.name}${g.team ? ' (équipe ' + dmUnit(g, x.key).team + ')' : ''} : a pris la dame de pique ${q} fois et ${h} cœur${h > 1 ? 's' : ''} en tout.`); });
+    keys.forEach(k => { const n = g.rounds.filter(rd => rd.m && rd.m.gc === k).length; if(n) out.push(`${anName(g, k)} : ${n} grand${n > 1 ? 's' : ''} chelem${n > 1 ? 's' : ''}.`); }); }
   if(g.type === 'phase10') keys.forEach(k => out.push(`${anName(g, k)} : rendu à la phase ${Math.min(phaseOf(g, k), 10)}${phaseOf(g, k) > 10 ? ' (réussie)' : ''}.`));
   if(g.type === 'farkle') keys.forEach(k => { const t = g.turns.filter(x => x.pk === k);
     const rate = t.filter(x => /Raté/.test(x.note || '')).length, pen = t.filter(x => /pénalité/.test(x.note || '')).length, dep = t.filter(x => /Dépasse/.test(x.note || '')).length;
@@ -5121,6 +5204,8 @@ const A = {
   setTeams: el => { readSetupFields(); S.setupOpts = Object.assign(S.setupOpts||{}, {teams: el.dataset.v === '1'}); render(); },
   setNTeams: el => { readSetupFields(); S.setupOpts = Object.assign(S.setupOpts||{}, {nteams: Number(el.dataset.v)}); render(); },
   setTeamOf: el => { readSetupFields(); S.teamOf = Object.assign(S.teamOf||{}, {[el.dataset.k]: Number(el.dataset.v)}); render(); },
+  setMoon: el => { readSetupFields(); S.setupOpts = Object.assign(S.setupOpts||{}, {moon: el.dataset.v}); render(); },
+  dmH: el => dmStep(el.dataset.k, Number(el.dataset.d)),
   setUnoMode: el => { readSetupFields(); S.setupOpts = Object.assign(S.setupOpts||{}, {mode: el.dataset.v}); render(); },
   setLow: el => { readSetupFields(); S.setupLow = el.dataset.v === '1'; render(); },
   setHoles: el => { readSetupFields(); S.setupOpts = Object.assign(S.setupOpts||{}, {holes: Number(el.dataset.v)}); render(); },
@@ -5447,6 +5532,7 @@ document.addEventListener('change', e => {
   if(t.id && t.id.startsWith('liveX-') && S.live && S.live.g){ liveDraft(S.live, liveRoundKey(S.live.g)).x[t.id.slice(6)] = t.checked; render(); }
   if(t.name === 'sbw') sbUpdate();
   if(t.name === 'unow') unoUpdate();
+  if(t.name === 'dmq' || t.name === 'dmj') dmUpdate();
   if(t.dataset && t.dataset.aqcash && M && M.aqf) aqFinalRender();
   if(t.id === 'mtOut' && M && M.mt){ const x = M.mt.v[M.mt.sel]; x.out = t.checked; if(t.checked){ M.mt.half = null; const nx = curGame().players.find(p => !M.mt.v[p.key].out && !M.mt.v[p.key].tiles.length && M.mt.v[p.key].manual == null); if(nx) M.mt.sel = nx.key; } mtRender(); }
   if(t.id === 'trBridge'){ trState().br = t.checked; render(); }

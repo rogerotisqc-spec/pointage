@@ -99,7 +99,7 @@ Application familiale de feuilles de pointage (Android + app web). Propriétaire
 ## Publier une version
 
 1. Monter `versionCode` (+1) et `versionName` dans `AndroidManifest.xml`.
-2. Tester : `tests/run.sh` (45 tests Playwright, téléphone et tablette, relais simulé `tests/mockrelay.js` ;
+2. Tester : `tests/run.sh` (46 tests Playwright, téléphone et tablette, relais simulé `tests/mockrelay.js` ;
    voir `tests/README.md`). GitHub les relance à chaque push (`.github/workflows/tests.yml`). Nouveau test : `tests/testXXX.js`
    avec `const T = require('./_env')` (T.app, T.build, T.src, T.out).
 3. `AAPT2=… ANDROID_JAR=… DX_JAR=… ./build.sh` (aapt2, android.jar API 29, dx 30.0.2 ; signature apksig
@@ -121,6 +121,10 @@ Application familiale de feuilles de pointage (Android + app web). Propriétaire
   aucun dé n'a compté pendant le tour, six dés identiques = victoire immédiate.
 - Uno : choix au début de la partie. Officielle (par défaut) : celui qui termine la manche marque les
   cartes des autres, premier à 500 gagne. Maison : chacun compte ses cartes, le plus bas gagne.
+- Dame de pique (type dame, TEAM_GAMES ; dmScore, dmUnit, dmPass, dmUpdate) : 3 à 6 joueurs, partie à 100, le plus bas gagne ;
+  cœur 1, dame de pique 13 ; grand chelem g.opts.moon 'plus' (les autres + 26) ou 'minus' (tireur − 26), détecté par unité
+  (joueur ou équipe) ; variante g.opts.jack (valet de carreau −10). Saisie par vrai joueur (realPlayers) : rd.m = {h, q, j, gc}, rd.s
+  par équipe. Passe de 3 cartes (bandeau du brasseur, annonce) : à 4 joueurs gauche/droite/en face/aucune, sinon gauche/droite/aucune.
 - Skip-Bo et Mille Bornes (TEAM_GAMES) : individuel ou en équipes (choix au début). En équipes,
   g.players contient les équipes, g.members les joueurs de chaque équipe, g.seat l'ordre autour de la
   table. Au Mille Bornes, les partenaires partagent un seul jeu : la saisie se fait par équipe.

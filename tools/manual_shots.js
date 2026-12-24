@@ -153,6 +153,16 @@ const LANDING = 'file://' + path.resolve(__dirname, '../../pointage-repo/docs/in
   const sj2 = await p.$$('#modal .num input'); await sj2[0].fill('10'); await sj2[1].fill('3'); await sj2[2].fill('8'); await tap('[data-a=saveRound]');
   await shot('skyjo');
 
+  // ---------- Dame de pique (en équipes, valet de carreau) ----------
+  await startGame('dame', ['Roger', 'Marie', 'Léa', 'Zoé'], async () => { await tap('[data-a=setTeams][data-v="1"]'); await p.check('#o-dmjack'); });
+  const dmHearts = async (h, q, j) => { const sk = await p.evaluate(() => realPlayers(curGame()).map(x => x.key));
+    for (let i = 0; i < sk.length; i++) for (let k = 0; k < h[i]; k++) await tap(`[data-a=dmH][data-k="${sk[i]}"][data-d="1"]`);
+    await p.check(`input[name=dmq][value="${sk[q]}"]`); await p.check(`input[name=dmj][value="${sk[j]}"]`); };
+  await tap('[data-a=addRound]'); await dmHearts([4, 2, 3, 4], 3, 0); await shot('dame-saisie'); await tap('[data-a=saveRound]');
+  await tap('[data-a=addRound]'); await dmHearts([1, 5, 6, 1], 1, 2); await tap('[data-a=saveRound]');
+  await tap('[data-a=addRound]'); await dmHearts([7, 0, 6, 0], 2, 3); await tap('[data-a=saveRound]');
+  await shot('dame');
+
   // ---------- Wizard ----------
   await startGame('wizard', ['Roger', 'Marie', 'Léa', 'Zoé']);
   const wk = await p.evaluate(() => curGame().players.map(x => x.key));
