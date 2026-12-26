@@ -746,10 +746,34 @@ const TEAM_GAMES = ['skipbo', 'millebornes', 'dame'];
 function realPlayers(g){ return g.team ? g.seat : g.players; }
 function membersOf(g, p){ return g.team ? (g.members[p.key] || []) : [p]; }
 function isTurnGame(g){ return g.type === 'farkle' || g.type === 'scrabble' || g.type === 'triomino'; }
-function gameName(g){ return g.type === 'generic' ? (g.title || 'Pointage libre') : GAMES[g.type].name; }
+function gameName(g){ return g.type === 'generic' ? (g.title || 'Pointage libre') : g.type === 'flip7' && g.opts && g.opts.vg ? 'Flip 7 Vengeance' : GAMES[g.type].name; }
+function f7Vg(g){ return !!(g && g.type === 'flip7' && g.opts && g.opts.vg); }
 function houseKey(type, title){ return type === 'generic' ? 'generic:' + (title||'').trim().toLowerCase() : type; }
 
 /* ====================== Règles (résumés) ====================== */
+function f7VgRules(g){ const br = g && g.opts.brutal; return `
+    <h3>Flip 7 : With a Vengeance</h3><p>Même déroulement que Flip 7 (encore ou je reste, doublon = éliminé, 7 cartes chiffres = Flip 7), mais avec des cartes plus méchantes. Premier à 200 ; le plus haut total gagne.</p>
+    <h3>Cartes chiffres</h3><ul>
+      <li>De 1 à 13 (treize 13, douze 12… un seul 1), plus une carte <b>Zéro</b>.</li>
+      <li><b>Zéro</b> : votre manche vaut 0, sauf si vous réussissez un Flip 7. Elle compte parmi les 7 cartes.</li>
+      <li><b>Unlucky 7</b> : défaussez tous vos chiffres et modificateurs ; gardez seulement le 7.</li>
+      <li><b>Lucky 13</b> : un deuxième 13 ne vous élimine pas ; les deux comptent pour les points et pour le Flip 7. Un troisième 13 élimine.</li></ul>
+    <h3>Modificateurs</h3><p><b>÷2</b>, <b>−2</b>, <b>−4</b>, <b>−6</b>, <b>−8</b> et <b>−10</b>. Ils ne comptent pas parmi les 7 cartes et n’éliminent jamais.</p>
+    <h3>Cartes action</h3><ul>
+      <li><b>Encore une</b> (Just One More) : le joueur visé prend une carte, puis doit s’arrêter.</li>
+      <li><b>Échange</b> (Swap) : échanger deux cartes visibles, chez n’importe qui.</li>
+      <li><b>Vol</b> (Steal) : prendre une carte visible et l’ajouter à sa ligne.</li>
+      <li><b>Défausse</b> (Discard) : faire défausser une carte de votre choix à un joueur.</li>
+      <li><b>Pige quatre</b> (Flip Four) : le joueur visé prend 4 cartes d’affilée.</li></ul>
+    <h3>Pointage</h3><ol>
+      <li>Additionner ses cartes chiffres.</li>
+      <li>Avec le ÷2, couper ce total en deux (arrondi vers le bas).</li>
+      <li>Soustraire les modificateurs${br ? '' : ' (la manche ne descend pas sous 0)'}.</li>
+      <li>Ajouter 15 pour un Flip 7.</li></ol>
+    <p>Exemple : 62 ÷ 2 = 31, moins 4 = 27. Éliminé = 0 point.</p>
+    ${br ? `<h3>Mode brutal (cette partie)</h3><ul><li>Une manche peut être négative.</li><li>On peut donner des modificateurs à n’importe qui, même à un joueur éliminé.</li><li>Avec un Flip 7, on choisit : prendre 15 points ou enlever 15 points à un autre joueur (touche « Flip 7 reçu · −15 » dans sa calculatrice).</li></ul>`
+      : '<p class="hint">Mode brutal possible (au début de la partie) : manche négative permise, modificateurs donnés même aux éliminés, Flip 7 = +15 pour soi ou −15 à un autre.</p>'}
+    <p>La calculatrice 🧮 de la feuille fait ce calcul pour vous.</p>`; }
 function rulesHtml(type, g){
   const f = (g && g.opts && g.opts.f) || Object.assign({}, FD, db.farkle);
   switch(type){
@@ -766,7 +790,7 @@ function rulesHtml(type, g){
       <li>Chaque carte vaut son chiffre (0 à 12). La carte « Hole-in-One » vaut −5.</li>
       <li>Deux cartes identiques dans une même colonne s’annulent (0). Une paire de −5 vaut −10.</li>
       <li>Bonus pour des colonnes appariées avec le même chiffre : 2 colonnes = −10, 3 = −15, 4 = −20.</li></ul>`;
-  case 'flip7': return `
+  case 'flip7': if(f7Vg(g)) return f7VgRules(g); return `
     <h3>Joueurs</h3><p><b>3 joueurs ou plus</b> selon la boîte (il n’y a pas vraiment de maximum). On peut jouer à 2, mais la partie est moins animée.</p>
     <h3>But</h3><p>Être le premier à atteindre 200 points.</p>
     <h3>Une manche</h3><ul>
@@ -781,7 +805,8 @@ function rulesHtml(type, g){
     <h3>Pointage</h3><ol>
       <li>Additionner ses cartes chiffres.</li><li>La carte ×2 double ce total (chiffres seulement).</li>
       <li>Ajouter les modificateurs (+2 à +10).</li><li>Ajouter 15 pour un Flip 7.</li></ol>
-    <p>La calculatrice 🧮 de la feuille fait ce calcul pour vous.</p>`;
+    <p>La calculatrice 🧮 de la feuille fait ce calcul pour vous.</p>
+    <h3>Version « With a Vengeance »</h3><p>Une version plus méchante, avec ses propres cartes. À choisir au début de la partie (Options → Version du jeu) : l’app applique alors ses règles de pointage.</p>`;
   case 'uno': return `
     <h3>Joueurs</h3><p><b>2 à 10 joueurs</b>.</p>
     <h3>But</h3><p>Se débarrasser de toutes ses cartes.</p>
@@ -1156,11 +1181,26 @@ function mbRender(){
     <div class="mbtot"><span>Total de ${esc(p.name)}</span><b class="num-t">${fmt(mbPts(m, oth))}</b></div>
     <p class="hint">Les primes AUTO se cochent seules selon les cartes ; touchez-les pour forcer l’inverse.</p>`;
 }
-function f7Pts(h){
+function f7Pts(h, g){
+  if(f7Vg(g)) return f7VgPts(h, !!g.opts.brutal);
   if(h.bust) return 0;
   const s = h.nums.reduce((a,b)=>a+b,0);
   return s*(h.x2?2:1) + h.mods.reduce((a,b)=>a+b,0) + (h.bonus?15:0);
 }
+// Flip 7 With a Vengeance : chiffres → ÷2 (arrondi vers le bas) → moins les modificateurs (pas sous 0) → +15 si Flip 7.
+// Carte Zéro : la manche vaut 0, sauf avec un Flip 7. Mode brutal : pas de plancher, « −15 » reçu d'un autre joueur (h.hit).
+function f7VgPts(h, brutal){
+  const pen = h.mods.reduce((a,b)=>a+b,0), hit = 15 * (h.hit||0);
+  if(h.bust) return brutal ? -(pen + hit) : 0;
+  let v = h.nums.reduce((a,b)=>a+b,0);
+  if(h.half) v = Math.floor(v / 2);
+  if(h.nums.includes(0) && !h.bonus) v = 0;
+  v -= pen; if(!brutal) v = Math.max(0, v);
+  return v + (h.bonus ? 15 : 0) - hit;
+}
+// Doublon : même chiffre deux fois (sauf la paire de 13, « Lucky 13 », permise en Vengeance)
+function f7Dup(h, vg){ const c = {}; h.nums.forEach(n => c[n] = (c[n]||0) + 1); return Object.keys(c).some(n => c[n] > (vg && n === '13' ? 2 : 1)); }
+function f7Flip(h, vg){ return !f7Dup(h, vg) && (vg ? h.nums.length >= 7 : new Set(h.nums).size >= 7); }
 
 function dealerIdx(g){ const n = realPlayers(g).length; return (((g.dealer0||0) + g.rounds.length) % n + n) % n; }
 function dealerName(g){ return (realPlayers(g)[dealerIdx(g)] || {}).name || '?'; }
@@ -1356,6 +1396,11 @@ function vSetup(){
       opts = `<label class="lbl">Façon de compter</label>
       <div class="seg"><button data-a="setUnoMode" data-v="official" class="${off?'on':''}">Officielle</button><button data-a="setUnoMode" data-v="house" class="${!off?'on':''}">Maison</button></div>
       <p class="hint">${off ? 'Le joueur qui termine la manche marque la valeur des cartes des autres. Le premier à atteindre le total gagne.' : 'Chacun compte ses propres cartes. Quand un joueur atteint le total, le plus bas gagne.'}</p>` + opts; }
+    if(type === 'flip7'){ const vg = o.vg != null ? !!o.vg : !!db.f7Vg, br = o.brutal != null ? !!o.brutal : !!db.f7Brutal;
+      opts = `<label class="lbl">Version du jeu</label>
+      <div class="seg"><button data-a="setF7Ed" data-v="0" class="${!vg?'on':''}">Flip 7</button><button data-a="setF7Ed" data-v="1" class="${vg?'on':''}">With a Vengeance</button></div>
+      <p class="hint">${vg ? 'Cartes de 0 à 13, modificateurs négatifs (−2 à −10) et ÷2. Une manche ne descend pas sous 0. La calculatrice applique ces règles.' : 'Cartes de 0 à 12, modificateurs +2 à +10 et ×2.'}</p>
+      ${vg ? `<label class="chk"><input type="checkbox" id="o-f7brutal" ${br ? 'checked' : ''}> Mode brutal : une manche peut être négative ; un Flip 7 peut enlever 15 points à un autre joueur</label>` : ''}` + opts; }
   }
   const rosterChips = db.players.map(p => chip(p.id, p.name, p.color, false)).join('');
   const guestChips = S.guests.map(g => chip(g.key, g.name, '#868e96', true)).join('');
@@ -1385,6 +1430,7 @@ function readSetupFields(){
   if($('o-trstart')) o.startBonus = $('o-trstart').checked;
   if($('o-mtblank')) o.blank50 = $('o-mtblank').checked;
   if($('o-dmjack')) o.jack = $('o-dmjack').checked;
+  if($('o-f7brutal')) o.brutal = $('o-f7brutal').checked;
   if($('cln-sus-0')){ const c = clSetup(), d = clDeck(c.ed, null); c.names = {}; CL_CAT.forEach(([cat]) => { c.names[cat] = d[cat].map((x, i) => { const v = ($('cln-' + cat + '-' + i).value || '').trim(); return v || x.n; }); }); }
   if($('f-target')){
     o.f = {}; ['target','entry','penFrom','pen','straight','pairs'].forEach(k => o.f[k] = num($('f-'+k).value));
@@ -1426,6 +1472,7 @@ function startGame(){
   else if(type === 'farkle'){ opts.f = Object.assign({}, FD, db.farkle, o.f||{}); db.farkle = Object.assign({}, opts.f); }
   else if(G.target){ opts.target = o.target || G.target; }
   if(type === 'dame'){ opts.moon = (o.moon || db.dameMoon) === 'minus' ? 'minus' : 'plus'; opts.jack = o.jack != null ? !!o.jack : !!db.dameJack; db.dameMoon = opts.moon; db.dameJack = opts.jack; }
+  if(type === 'flip7'){ opts.vg = o.vg != null ? !!o.vg : !!db.f7Vg; db.f7Vg = opts.vg; if(opts.vg){ opts.brutal = o.brutal != null ? !!o.brutal : !!db.f7Brutal; db.f7Brutal = opts.brutal; } }
   if(type === 'uno'){ opts.mode = o.mode || db.unoMode || 'official'; opts.low = opts.mode === 'house'; db.unoMode = opts.mode; }
   const title = type === 'generic' ? (S.setupTitle||'').trim() : '';
   if(title && !db.titles.some(t => t.toLowerCase() === title.toLowerCase())) db.titles.unshift(title);
@@ -3275,6 +3322,7 @@ function haptic(ms){
 }
 // Nouveautés : montrées une fois, à la première ouverture après une mise à jour (Android et app web). Ajouter une ligne à chaque version.
 const NEWS = [
+  ['6.25', 'Flip 7 : nouvelle version « With a Vengeance » à choisir au début de la partie (Options). La calculatrice suit ses règles : cartes jusqu’à 13, ÷2, modificateurs négatifs, carte Zéro, Lucky 13 et mode brutal. Merci à Cathie pour l’idée !'],
   ['6.23', 'Après une mise à jour, l’app montre maintenant ses nouveautés à la première ouverture. Vous les retrouvez aussi dans Réglages.'],
   ['6.22', 'Nouveau jeu : la Dame de pique (cœurs), chacun pour soi ou en équipes. Le bandeau du brasseur indique le sens de la passe, et l’app reconnaît le grand chelem toute seule. Merci à Cathie pour l’idée !']
 ];
@@ -3471,8 +3519,12 @@ function openRound(idx){
           <div class="keys">${[-5,0,1,2,3,4,5,6,7,8,9,10,11,12].map(v=>`<button class="key" data-a="p9k" data-k="${p.key}" data-v="${v}">${v<0?'−5':v}</button>`).join('')}<button class="key" data-a="p9k" data-k="${p.key}" data-v="clr">Effacer</button></div>
           <p class="expr" id="p9e-${p.key}">Touchez une carte, puis sa valeur. Les colonnes identiques s’annulent.</p></div>`;
       } else if(hp === 'flip7'){
-        M.f7[p.key] = {nums:[], x2:false, mods:[], bonus:false, bust:false};
-        helper = `<div class="helper" id="hl-${p.key}"><div class="keys">${[0,1,2,3,4,5,6,7,8,9,10,11,12].map(v=>`<button class="key" data-a="f7" data-k="${p.key}" data-op="n" data-v="${v}">${v}</button>`).join('')}</div>
+        M.f7[p.key] = {nums:[], x2:false, half:false, mods:[], hit:0, bonus:false, bust:false};
+        if(f7Vg(g)) helper = `<div class="helper" id="hl-${p.key}"><div class="keys">${[0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(v=>`<button class="key" data-a="f7" data-k="${p.key}" data-op="n" data-v="${v}">${v}</button>`).join('')}</div>
+          <div class="keys" style="margin-top:6px">${[2,4,6,8,10].map(v=>`<button class="key" data-a="f7" data-k="${p.key}" data-op="m" data-v="${v}">−${v}</button>`).join('')}<button class="key" id="f7x2-${p.key}" data-a="f7" data-k="${p.key}" data-op="half">÷2</button></div>
+          <div class="keys" style="margin-top:6px"><button class="key wide" id="f7b-${p.key}" data-a="f7" data-k="${p.key}" data-op="bonus">Flip 7 · +15</button>${g.opts.brutal ? `<button class="key wide" data-a="f7" data-k="${p.key}" data-op="hit">Flip 7 reçu · −15</button>` : ''}<button class="key wide" id="f7bust-${p.key}" data-a="f7" data-k="${p.key}" data-op="bust">Éliminé${g.opts.brutal ? '' : ' · 0'}</button><button class="key" data-a="f7" data-k="${p.key}" data-op="clear">Effacer</button></div>
+          <p class="expr" id="f7e-${p.key}">Touchez les cartes du joueur.</p></div>`;
+        else helper = `<div class="helper" id="hl-${p.key}"><div class="keys">${[0,1,2,3,4,5,6,7,8,9,10,11,12].map(v=>`<button class="key" data-a="f7" data-k="${p.key}" data-op="n" data-v="${v}">${v}</button>`).join('')}</div>
           <div class="keys" style="margin-top:6px">${[2,4,6,8,10].map(v=>`<button class="key" data-a="f7" data-k="${p.key}" data-op="m" data-v="${v}">+${v}</button>`).join('')}<button class="key" id="f7x2-${p.key}" data-a="f7" data-k="${p.key}" data-op="x2">×2</button></div>
           <div class="keys" style="margin-top:6px"><button class="key wide" id="f7b-${p.key}" data-a="f7" data-k="${p.key}" data-op="bonus">Flip 7 · +15</button><button class="key wide" id="f7bust-${p.key}" data-a="f7" data-k="${p.key}" data-op="bust">Éliminé · 0</button><button class="key" data-a="f7" data-k="${p.key}" data-op="clear">Effacer</button></div>
           <p class="expr" id="f7e-${p.key}">Touchez les cartes du joueur.</p></div>`;
@@ -3564,9 +3616,13 @@ function unoUpdate(){
   $('uno-total').textContent = w ? fmt(sum) : '–';
 }
 function f7Update(pk){
-  const h = M.f7[pk]; const v = f7Pts(h);
-  $('in-'+pk).value = (h.nums.length || h.mods.length || h.bust || h.bonus) ? v : '';
-  $('f7x2-'+pk).classList.toggle('on', h.x2); $('f7b-'+pk).classList.toggle('on', h.bonus); $('f7bust-'+pk).classList.toggle('on', h.bust);
+  const g = curGame(), vg = f7Vg(g), h = M.f7[pk], v = f7Pts(h, g);
+  $('in-'+pk).value = (h.nums.length || h.mods.length || h.bust || h.bonus || h.hit) ? v : '';
+  $('f7x2-'+pk).classList.toggle('on', vg ? h.half : h.x2); $('f7b-'+pk).classList.toggle('on', h.bonus); $('f7bust-'+pk).classList.toggle('on', h.bust);
+  if(vg){ const dup = f7Dup(h, true), z = h.nums.includes(0) && !h.bonus, hit = h.hit ? ' − ' + (15 * h.hit) : '';
+    $('f7e-'+pk).innerHTML = h.bust ? (v ? `Éliminé : ${h.mods.map(m=>'− '+m).join(' ')}${hit} = <b>${v}</b>` : 'Éliminé : 0 point')
+      : (h.nums.length || h.mods.length || h.hit) ? `${h.half ? '(' : ''}(${h.nums.join(' + ')||0})${h.half ? ' ÷ 2)' : ''}${z ? ' → 0 (carte Zéro)' : ''}${h.mods.map(m=>' − '+m).join('')}${h.bonus?' + 15':''}${hit} = <b>${v}</b>${dup?' <span class="neg">· doublon !</span>':''}` : 'Touchez les cartes du joueur.';
+    return; } $('f7b-'+pk).classList.toggle('on', h.bonus); $('f7bust-'+pk).classList.toggle('on', h.bust);
   const dup = h.nums.length !== new Set(h.nums).size;
   $('f7e-'+pk).innerHTML = h.bust ? 'Éliminé : 0 point' : (h.nums.length||h.mods.length ? `(${h.nums.join(' + ')||0})${h.x2?' × 2':''}${h.mods.map(m=>' + '+m).join('')}${h.bonus?' + 15':''} = <b>${v}</b>${dup?' <span class="neg">· doublon !</span>':''}` : 'Touchez les cartes du joueur.');
 }
@@ -3644,6 +3700,7 @@ function openMenu(){
 // Cherche la réponse dans : réponses rapides (ci-dessous), règles de chaque jeu, nos règles maison, manuel (inséré au build).
 const HELP_MANUAL = /*HELP*/[]/*HELP*/;
 const HELP_FAQ = [
+  {q:['flip 7 vengeance','with a vengeance','vengeance','carte zéro','lucky 13','unlucky 7','diviser par deux','mode brutal'], a:'Pour Flip 7 With a Vengeance : choisissez Flip 7, puis dans Options, « Version du jeu » → With a Vengeance. La calculatrice 🧮 additionne les chiffres, coupe en deux avec le ÷2 (arrondi vers le bas), enlève les modificateurs (pas sous 0) et ajoute 15 pour un Flip 7. La carte Zéro donne 0, sauf avec un Flip 7. Le mode brutal permet une manche négative.'},
   {q:['quoi de neuf','nouveautés','nouveauté','ce qui a changé','nouvelle version'], a:'Après une mise à jour, l’app montre ses nouveautés une fois, à la première ouverture. Pour les revoir : Réglages, tout en bas, « Quoi de neuf ? ».'},
   {q:['dame de pique','jeu de coeurs','hearts','grand chelem','passer trois cartes','sens de la passe'], a:'À la Dame de pique, chaque cœur pris vaut 1 point et la dame de pique 13 ; le plus bas total gagne quand quelqu’un atteint 100. Inscrivez les cœurs de chacun avec − et +, puis touchez qui a pris la dame : l’app vérifie que les cœurs font 13 et détecte le grand chelem (🌙). Le bandeau du brasseur indique le sens de la passe de 3 cartes. En équipes, on inscrit chaque joueur et l’app additionne les points des partenaires.'},
   {q:['battleships','bataille navale','guerre navale','placer mes navires','tirer','couler'], a:'Battleships se joue à 2 téléphones : commencez la partie, touchez « Inviter l’adversaire » et faites scanner le code QR. Chacun place ses 5 navires (touchez un navire puis sa case, ou « Au hasard »), puis tire à son tour sur la mer adverse. L’autre téléphone répond tout seul : à l’eau, touché ou coulé.'},
@@ -4721,7 +4778,7 @@ function liveEntryHtml(g){
     field = `<div class="stepper" style="justify-content:center"><button data-a="liveWz" data-d="-1" ${cur <= 0 ? 'disabled' : ''}>−</button><b class="num-t" style="font-size:26px;min-width:48px;text-align:center">${cur}</b><button class="plus" data-a="liveWz" data-d="1" ${cur >= max ? 'disabled' : ''}>+</button></div>`;
   } else {
     title = `Mes points · ${R.toLowerCase()} ${n}`;
-    const neg = ['generic', 'skyjo', 'playnine'].includes(g.type);
+    const neg = ['generic', 'skyjo', 'playnine'].includes(g.type) || (f7Vg(g) && g.opts.brutal);
     const outTxt = g.type === 'train' ? 'tous vos dominos sont posés' : 'vous avez terminé la manche';
     field = d.x.out ? `<p style="margin:4px 0"><b>0 point</b> : ${outTxt}.</p>` : `<div class="row" style="align-items:center;gap:8px">${neg ? `<button class="btn" style="min-width:52px" data-a="liveSign">${d.sign < 0 ? '−' : '+'}</button>` : ''}
       <div class="num" style="flex:1"><input id="liveVal" inputmode="numeric" placeholder="Vos points" value="${esc(d.v)}" autocomplete="off" enterkeyhint="send"></div></div>`;
@@ -5229,6 +5286,7 @@ const A = {
   news: () => newsShow(NEWS.slice(0, 4)),
   setMoon: el => { readSetupFields(); S.setupOpts = Object.assign(S.setupOpts||{}, {moon: el.dataset.v}); render(); },
   dmH: el => dmStep(el.dataset.k, Number(el.dataset.d)),
+  setF7Ed: el => { readSetupFields(); S.setupOpts = Object.assign(S.setupOpts||{}, {vg: el.dataset.v === '1'}); render(); },
   setUnoMode: el => { readSetupFields(); S.setupOpts = Object.assign(S.setupOpts||{}, {mode: el.dataset.v}); render(); },
   setLow: el => { readSetupFields(); S.setupLow = el.dataset.v === '1'; render(); },
   setHoles: el => { readSetupFields(); S.setupOpts = Object.assign(S.setupOpts||{}, {holes: Number(el.dataset.v)}); render(); },
@@ -5255,10 +5313,12 @@ const A = {
   addv: el => { const i = $(el.dataset.for); i.value = num(i.value) + Number(el.dataset.v); if(i.dataset.uno) unoUpdate(); },
   zero: el => { const i = $(el.dataset.for); i.value = 0; if(i.dataset.uno) unoUpdate(); },
   f7: el => { const k = el.dataset.k, h = M.f7[k], v = Number(el.dataset.v), op = el.dataset.op;
-    if(op==='n'){ h.nums.push(v); h.bust = false; if(new Set(h.nums).size >= 7) h.bonus = true; }
-    else if(op==='m'){ h.mods.push(v); h.bust = false; }
-    else if(op==='x2') h.x2 = !h.x2; else if(op==='bonus') h.bonus = !h.bonus; else if(op==='bust') h.bust = !h.bust;
-    else if(op==='clear') Object.assign(h, {nums:[], x2:false, mods:[], bonus:false, bust:false});
+    const vg = f7Vg(curGame());
+    if(op==='n'){ h.nums.push(v); h.bust = false; if(f7Flip(h, vg)) h.bonus = true; }
+    else if(op==='m'){ h.mods.push(v); if(!vg) h.bust = false; }
+    else if(op==='x2') h.x2 = !h.x2; else if(op==='half') h.half = !h.half; else if(op==='hit') h.hit = (h.hit||0) + 1;
+    else if(op==='bonus') h.bonus = !h.bonus; else if(op==='bust') h.bust = !h.bust;
+    else if(op==='clear') Object.assign(h, {nums:[], x2:false, half:false, mods:[], hit:0, bonus:false, bust:false});
     f7Update(k); },
   mbC: el => { const m = M.mb[M.mbSel], f = el.dataset.f; m[f] = Math.max(0, (m[f]||0) + Number(el.dataset.d)); if(m.cf > (m.b||0)) m.cf = m.b||0; mbRender(); },
   mbT: el => { const m = M.mb[M.mbSel], f = el.dataset.f; const auto = ['va','s200','cap'].includes(f);
