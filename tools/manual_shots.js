@@ -73,6 +73,21 @@ const LANDING = 'file://' + path.resolve(__dirname, '../../pointage-repo/docs/in
   const ins = await p.$$('#modal .num input'); await ins[1].fill('25'); await ins[2].fill('33'); await ins[3].fill('0');
   await tap('[data-a=saveRound]');
   await shot('feuille');
+  // Flip 7 With a Vengeance : choix de la version et calculatrice (partie à part, effacée ensuite)
+  const f7id = await p.evaluate(() => S.gameId);
+  await p.evaluate(() => tab('home')); await tap('[data-a=setup][data-t=flip7]');
+  await p.evaluate(() => { S.sel = []; render(); });
+  for (const n of ['Roger', 'Marie', 'Léa']) await tap(`[data-a=toggleSel] >> text=${n}`);
+  await tap('[data-a=setF7Ed][data-v="1"]');
+  await p.evaluate(() => document.querySelector('.opts').scrollIntoView({ block: 'center' }));
+  await shot('flip7-vengeance-options');
+  await tap('[data-a=start]'); await tap('[data-a=addRound]');
+  const kv = await p.$$eval('.calc-t', e => e.map(x => x.dataset.k));
+  await tap(`.calc-t[data-k="${kv[0]}"]`);
+  for (const v of [13, 12, 11, 10, 9, 7]) await tap(`[data-a=f7][data-k="${kv[0]}"][data-op=n][data-v="${v}"]`);
+  await tap(`[data-a=f7][data-k="${kv[0]}"][data-op=half]`); await tap(`[data-a=f7][data-k="${kv[0]}"][data-op=m][data-v="4"]`);
+  await shot('flip7-vengeance');
+  await p.evaluate(id => { const v = S.gameId; closeModal(); db.games = db.games.filter(x => x.id !== v); db.f7Vg = false; save(); A.open({ dataset: { id } }); }, f7id);
   await tap('[data-a=menu]'); await shot('menu-partie');
   await tap('[data-a=chart]'); await p.waitForTimeout(200);
   const box = await p.$eval('#chm rect[data-chart]', e => { const r = e.getBoundingClientRect(); return [r.x + r.width * 0.55, r.y + r.height / 2]; });

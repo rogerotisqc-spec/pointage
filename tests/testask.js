@@ -8,7 +8,7 @@ const QS = [
   ['comment faire une sauvegarde', null], ['c est quoi le coup fourré', null], ['combien de cartes au skip bo', null],
   ['combien vaut une colonne de trois cartes pareilles', 'skyjo'], ['comment marche le mot compte triple', null],
   ['trois un ça vaut combien aux dés', null], ['comment on joue en équipe', null], ['la voix comprend mal', null],
-  ['qu est-ce que la phase 4', null], ['comment installer sur iphone', null], ['xylophone banane', null], ['quelle est la règle de la sortie exacte', 'farkle']
+  ['qu est-ce que la phase 4', null], ['comment installer sur iphone', null], ['xylophone banane', null], ['quelle est la règle de la sortie exacte', 'farkle'], ['comment compter le diviser par deux au flip 7 vengeance', null], ['la carte zéro vaut combien', 'flip7']
 ];
 (async () => {
   const b = await chromium.launch();

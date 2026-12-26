@@ -95,7 +95,7 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:10px 16px 4
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="brand" href="#debut"><img src="../app/apple-touch-icon.png" alt=""><div><b>Manuel Pointage</b><span>Version 6.24</span></div></a>
+  <a class="brand" href="#debut"><img src="../app/apple-touch-icon.png" alt=""><div><b>Manuel Pointage</b><span>Version 6.25</span></div></a>
   <div class="search"><span class="ic">🔎</span><input id="q" type="search" placeholder="Rechercher : brasser, Phase 10, sauvegarde, joker…" autocomplete="off" aria-label="Rechercher dans le manuel"><button id="qx" hidden aria-label="Effacer la recherche">✕</button></div>
   <button class="tocbtn" id="tocbtn" aria-expanded="false" aria-controls="toc">☰ Sommaire</button>
 </div></header>
@@ -121,6 +121,7 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:10px 16px 4
         <li><a href="#libre">Pointage libre</a></li>
         <li><a href="#playnine">Play Nine</a></li>
         <li><a href="#flip7">Flip 7</a></li>
+        <li><a href="#flip7v">Flip 7 Vengeance</a></li>
         <li><a href="#uno">Uno</a></li>
         <li><a href="#skipbo">Skip-Bo</a></li>
         <li><a href="#millebornes">Mille Bornes</a></li>
@@ -315,6 +316,18 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:10px 16px 4
     <div class="txt" data-kw="flip 7 200 points cartes chiffres x2 modificateurs bonus 15 éliminé doublon calculatrice">
       <p>Premier à 200. La calculatrice 🧮 (image de la section <a href="#manche">Inscrire une manche</a>) : touchez les cartes chiffres du joueur, la carte <b>×2</b> et les modificateurs <b>+2 à +10</b>. Le bonus <b>Flip 7 (+15)</b> s’active seul à 7 chiffres différents ; <b>Éliminé</b> met le joueur à 0. Un doublon est signalé.</p>
     </div>
+
+    <h3 id="flip7v">Flip 7 With a Vengeance</h3>
+    <div class="row2 many"><div class="txt" data-kw="flip 7 vengeance with a vengeance version du jeu diviser par deux ÷2 modificateurs négatifs moins carte zéro lucky 13 unlucky 7 mode brutal négatif flip 7 reçu moins 15 calculatrice">
+      <p>Au début de la partie, dans <b>Options</b>, choisissez <b>Version du jeu → With a Vengeance</b>. L’app retient ce choix pour la prochaine partie de Flip 7, et la partie s’appelle « Flip 7 Vengeance ».</p>
+      <p>La calculatrice 🧮 a les cartes <b>0 à 13</b>, les modificateurs <b>−2 à −10</b> et la carte <b>÷2</b>. Elle compte dans l’ordre du livret : la somme des chiffres, coupée en deux avec le ÷2 (arrondi vers le bas), moins les modificateurs (la manche ne descend pas sous 0), puis +15 pour un Flip 7.</p>
+      <ul>
+        <li><b>Carte Zéro</b> : la manche vaut 0, sauf avec un Flip 7.</li>
+        <li><b>Lucky 13</b> : deux 13 ne sont pas un doublon ; avec 7 cartes chiffres, le Flip 7 s’active seul. Un troisième 13 est signalé.</li>
+        <li><b>Unlucky 7</b> : touchez seulement les cartes qui restent devant le joueur.</li>
+      </ul>
+      <p><b>Mode brutal</b> (case à cocher sous la version) : une manche peut être négative. Un joueur éliminé garde les modificateurs qu’on lui a donnés. La touche <b>Flip 7 reçu · −15</b> enlève 15 points au joueur visé par le Flip 7 d’un autre.</p>
+    </div><div class="figs"><figure><img src="img/flip7-vengeance-options.webp" alt="Choix de la version With a Vengeance" loading="lazy"><figcaption>Le choix de la version, au début de la partie.</figcaption></figure><figure><img src="img/flip7-vengeance.webp" alt="Calculatrice Flip 7 With a Vengeance" loading="lazy"><figcaption>62 ÷ 2 = 31, moins 4 = 27.</figcaption></figure></div></div>
 
     <h3 id="uno">Uno</h3>
     <div class="row2 many"><div class="txt" data-kw="uno drapeau 🏁 500 cartes en main officiel officielle maison façon de compter gagnant de la manche marque les cartes des autres chacun ses cartes plus haut plus bas gagne joker +4 +2 inversion passe 20 50 calculatrice">
@@ -643,7 +656,7 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:10px 16px 4
   </section>
 </main>
 </div>
-<footer>Pointage · manuel de la version 6.24 · <a href="../">Installer l’app</a></footer>
+<footer>Pointage · manuel de la version 6.25 · <a href="../">Installer l’app</a></footer>
 
 <script>
 (function(){

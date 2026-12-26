@@ -99,7 +99,7 @@ Application familiale de feuilles de pointage (Android + app web). Propriétaire
 ## Publier une version
 
 1. Monter `versionCode` (+1) et `versionName` dans `AndroidManifest.xml`.
-2. Tester : `tests/run.sh` (47 tests Playwright, téléphone et tablette, relais simulé `tests/mockrelay.js` ;
+2. Tester : `tests/run.sh` (48 tests Playwright, téléphone et tablette, relais simulé `tests/mockrelay.js` ;
    voir `tests/README.md`). GitHub les relance à chaque push (`.github/workflows/tests.yml` : `permissions: contents: read`, pas de
    `pull_request` ni de déclencheur sur les issues, actions fixées par empreinte SHA ; garder ces protections). Nouveau test : `tests/testXXX.js`
    avec `const T = require('./_env')` (T.app, T.build, T.src, T.out).
@@ -121,6 +121,10 @@ Application familiale de feuilles de pointage (Android + app web). Propriétaire
 - Farkle (jeu de dés, type farkle) : partie à 25 000, entrée à 1 000 en un tour, objectif à atteindre exactement (un
   dépassement termine le tour sans gain ni perte), pénalité de 1 000 à partir de 20 000 seulement si
   aucun dé n'a compté pendant le tour, six dés identiques = victoire immédiate.
+- Flip 7 : version au choix au début (Options → Version du jeu, g.opts.vg, retenue dans db.f7Vg). With a Vengeance
+  (f7VgPts, f7Dup, f7Flip, f7VgRules) : chiffres 0..13, somme → ÷2 arrondi vers le bas → moins les modificateurs (−2 à −10,
+  pas sous 0) → +15 si Flip 7 ; carte Zéro = 0 sauf Flip 7 ; Lucky 13 : deux 13 permis, 7 cartes chiffres = Flip 7.
+  Mode brutal (g.opts.brutal) : pas de plancher, éliminé garde ses modificateurs, touche « Flip 7 reçu · −15 » (h.hit).
 - Uno : choix au début de la partie. Officielle (par défaut) : celui qui termine la manche marque les
   cartes des autres, premier à 500 gagne. Maison : chacun compte ses cartes, le plus bas gagne.
 - Dame de pique (type dame, TEAM_GAMES ; dmScore, dmUnit, dmPass, dmUpdate) : 3 à 6 joueurs, partie à 100, le plus bas gagne ;
