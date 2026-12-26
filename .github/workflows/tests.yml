@@ -1,20 +1,25 @@
 name: Tests
+# Sécurité (26 déc. 2026) : jeton en lecture seule, pas de déclencheur pull_request (aucun code étranger lancé tout seul),
+# actions fixées par empreinte exacte et modules Python fixés par version.
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
       - name: Python
-        run: pip install beautifulsoup4 pillow
+        run: pip install beautifulsoup4==4.15.0 pillow==13.0.0
       - name: Playwright
         run: |
           npm i --no-save playwright@1.63.0
@@ -23,7 +28,7 @@ jobs:
         run: tests/run.sh
       - name: Copies d'écran des tests
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: copies-ecran
           path: tests/.work/out/

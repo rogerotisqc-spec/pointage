@@ -9,4 +9,4 @@ tests vont dans `tests/.work/out/` (ignoré par git).
 
 Les tests vérifient chaque jeu, Ludo, la voix, la partie en direct (suivi, saisie par joueur, tours joués à
 distance), la synchronisation des appareils et le manuel, au format téléphone et tablette, sans erreur JavaScript.
-GitHub les relance à chaque envoi sur `main` (`.github/workflows/tests.yml`).
+GitHub les relance à chaque envoi sur `main` (`.github/workflows/tests.yml` : jeton en lecture seule, pas de déclencheur `pull_request`, actions fixées par empreinte).
