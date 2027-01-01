@@ -32,7 +32,10 @@ Application familiale de feuilles de pointage (Android + app web). Propriétaire
 - `tools/inject_key.py` : insère la clé des rapports (encodée, découpée) au moment de construire.
 - `server/worker.js` : relais IA (Cloudflare Worker `pointage-ia.rogerotisqc.workers.dev`, compte Cloudflare de
   Roger). Garde la clé Anthropic (secret ANTHROPIC_API_KEY), vérifie APP_TOKEN (= `keystore/ai.token`, injecté
-  dans l'app par `inject_key.py`), compte les questions (KV `LIMITS`), modèle claude-haiku-5-5 + recherche web.
+  dans l'app par `inject_key.py`), compte les questions (KV `LIMITS`, jour de Toronto), modèle claude-haiku-5-5 + recherche web.
+  Voix Google (/tts, Chirp 3 HD) : plafond quotidien (ttsReserve, tables D1 ttsday/ttsdev, jour de Toronto) : TTS_DAILY_MAX 200
+  lectures, TTS_CHARS_MAX 30 000 car. (sous le million gratuit par mois), TTS_DEVICE_MAX 100 par appareil (empreinte, jamais l'IP) ;
+  au-delà ou compteur en panne : 429 sans appeler Google → l'app passe seule à la voix du téléphone. Test : tests/testrelaytts.js.
   Pour le modifier : Roger recolle le fichier dans Cloudflare (Edit code → Deploy). L'IA passe avant
   l'assistant hors ligne, qui sert sans connexion ou en cas d'erreur.
 - Analyse de partie par Ludo (index.html : gameRecap, anFacts, anStart) : récapitulatif texte de la partie + faits
@@ -99,7 +102,7 @@ Application familiale de feuilles de pointage (Android + app web). Propriétaire
 ## Publier une version
 
 1. Monter `versionCode` (+1) et `versionName` dans `AndroidManifest.xml`.
-2. Tester : `tests/run.sh` (48 tests Playwright, téléphone et tablette, relais simulé `tests/mockrelay.js` ;
+2. Tester : `tests/run.sh` (49 tests Playwright, téléphone et tablette, relais simulé `tests/mockrelay.js` ;
    voir `tests/README.md`). GitHub les relance à chaque push (`.github/workflows/tests.yml` : `permissions: contents: read`, pas de
    `pull_request` ni de déclencheur sur les issues, actions fixées par empreinte SHA ; garder ces protections). Nouveau test : `tests/testXXX.js`
    avec `const T = require('./_env')` (T.app, T.build, T.src, T.out).

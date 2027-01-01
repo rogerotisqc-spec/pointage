@@ -8,6 +8,12 @@
 //   IP_MAX             (texte, facultatif)  nombre maximal de questions par jour par appareil (défaut 60)
 //   WEB_SEARCH         (texte, facultatif)  "off" pour interdire la recherche sur Internet
 //   GOOGLE_TTS_KEY     (secret, facultatif) clé Google Cloud Text-to-Speech : voix naturelle (adresse /tts)
+//   TTS_DAILY_MAX      (texte, facultatif)  lectures vocales Google par jour pour tout le monde (défaut 200)
+//   TTS_CHARS_MAX      (texte, facultatif)  caractères lus par jour pour tout le monde (défaut 30000 : reste sous le million gratuit par mois)
+//   TTS_DEVICE_MAX     (texte, facultatif)  lectures vocales par jour par appareil (défaut 100)
+//     Jour = heure de Toronto (remis à zéro à minuit). Au-delà, le relais répond 429 sans appeler Google,
+//     et l'app passe toute seule à la voix du téléphone (aucun message). Compteurs dans la base D1 (DB) ;
+//     sans base, ou si le compteur est en panne, la voix Google est refusée (le coût reste borné).
 // Liaison KV facultative (Settings → Bindings) : nom LIMITS, pour compter les questions.
 // Liaison D1 facultative (Settings → Bindings) : nom DB, pour les parties en direct (adresses /live/…).
 //   Le relais ne garde que des données chiffrées par les téléphones (la clé reste dans le code QR) ; effacées après 3 jours.
@@ -50,7 +56,7 @@ async function manualText() {
 
 async function overLimit(env, ip) {
   if (!env.LIMITS) return null;
-  const day = new Date().toISOString().slice(0, 10);
+  const day = dayTo();   // jour de Toronto (remis à zéro à minuit, comme la voix)
   const kAll = 'd:' + day, kIp = 'ip:' + day + ':' + ip;
   const [all, mine] = await Promise.all([env.LIMITS.get(kAll), env.LIMITS.get(kIp)]);
   const nAll = +all || 0, nIp = +mine || 0;
@@ -228,6 +234,35 @@ async function sync(env, action, b) {
   return json({ ok: true, ver });
 }
 
+// ---------- Plafond quotidien de la voix Google ----------
+// Réserve une lecture (et ses caractères) avant d'appeler Google ; null = permis, sinon la raison du refus.
+// Une seule requête SQL par compteur : l'ajout n'a lieu que si le plafond n'est pas atteint (pas de course entre deux appels).
+const TTS_DBS = new WeakSet();   // bases dont les tables existent déjà
+async function ttsReserve(env, ip, chars) {
+  const db = env.DB; if (!db) return 'compteur absent';
+  if (!TTS_DBS.has(db)) {
+    await db.batch([
+      db.prepare('CREATE TABLE IF NOT EXISTS ttsday (day TEXT PRIMARY KEY, n INTEGER NOT NULL, c INTEGER NOT NULL)'),
+      db.prepare('CREATE TABLE IF NOT EXISTS ttsdev (h TEXT PRIMARY KEY, day TEXT NOT NULL, n INTEGER NOT NULL)')
+    ]);
+    TTS_DBS.add(db);
+  }
+  const day = dayTo(), nMax = +env.TTS_DAILY_MAX || 200, cMax = +env.TTS_CHARS_MAX || 30000, dMax = +env.TTS_DEVICE_MAX || 100;
+  if (chars > cMax) return 'plafond de caractères';
+  const h = await sha('tts|' + ip + '|' + day);   // l'adresse IP n'est jamais gardée, seulement une empreinte du jour
+  const dev = await db.prepare('INSERT INTO ttsdev (h, day, n) VALUES (?, ?, 1) ON CONFLICT (h) DO UPDATE SET n = n + 1 WHERE n < ? RETURNING n')
+    .bind(h, day, dMax).first();
+  if (!dev) return 'plafond de l’appareil';
+  const all = await db.prepare('INSERT INTO ttsday (day, n, c) VALUES (?, 1, ?) ON CONFLICT (day) DO UPDATE SET n = n + 1, c = c + excluded.c WHERE n < ? AND c + excluded.c <= ? RETURNING n, c')
+    .bind(day, chars, nMax, cMax).first();
+  if (!all) return 'plafond du jour';
+  if (all.n === 1) await db.prepare('DELETE FROM ttsdev WHERE day < ?').bind(day).run().catch(() => {});   // ménage une fois par jour
+  return null;
+}
+async function ttsUsed(env, chars) {   // Google a été appelé une 2e fois (vitesse refusée) : on compte ces caractères aussi
+  try { await env.DB.prepare('UPDATE ttsday SET c = c + ? WHERE day = ?').bind(chars, dayTo()).run(); } catch (e) {}
+}
+
 const VOICES = ['Aoede', 'Kore', 'Leda', 'Charon', 'Puck', 'Orus'];
 async function synth(env, text, voice, rate) {
   const name = 'fr-CA-Chirp3-HD-' + (VOICES.includes(voice) ? voice : 'Aoede');
@@ -236,7 +271,7 @@ async function synth(env, text, voice, rate) {
   const call = b => fetch('https://texttospeech.googleapis.com/v1/text:synthesize?key=' + encodeURIComponent(env.GOOGLE_TTS_KEY),
     { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) });
   let r = await call(body);
-  if (!r.ok && body.audioConfig.speakingRate) { delete body.audioConfig.speakingRate; r = await call(body); }
+  if (!r.ok && body.audioConfig.speakingRate) { delete body.audioConfig.speakingRate; if (env.DB) await ttsUsed(env, body.input.text.length); r = await call(body); }
   const d = await r.json().catch(() => ({}));
   if (!r.ok || !d.audioContent) throw new Error((d.error && d.error.message) || ('HTTP ' + r.status));
   const bin = atob(d.audioContent), bytes = new Uint8Array(bin.length);
@@ -319,6 +354,10 @@ export default {
     if (url.pathname === '/tts') {
       if (!env.GOOGLE_TTS_KEY) return json({ error: 'Voix naturelle pas configurée' }, 503);
       if (!body || !String(body.text || '').trim()) return json({ error: 'Texte vide' }, 400);
+      let why;
+      try { why = await ttsReserve(env, request.headers.get('CF-Connecting-IP') || 'inconnu', cut(String(body.text), 1500).length); }
+      catch (e) { why = 'compteur en panne'; }
+      if (why) return json({ error: 'Voix naturelle en pause (' + why + ')', limit: true, fallback: true }, 429);   // l'app prend la voix du téléphone
       try {
         const audio = await synth(env, String(body.text), String(body.voice || ''), +body.rate || 1);
         return new Response(audio, { headers: { ...CORS, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } });
